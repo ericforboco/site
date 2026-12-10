@@ -1,0 +1,599 @@
+<div id="ekwp" class="ekwp">
+<style>
+.ekwp{--p:#3121a3;--p2:#4a3bc0;--lav:#efedfb;--lav2:#e0dbf7;--line:#dcd7f2;--ink:#1d1b26;--mute:#555168;--ember:#d9572b;--sand:#f7f3ea;
+  --body:halyard-micro,"Helvetica Neue",Arial,sans-serif;--mono:"Space Mono",ui-monospace,monospace;--top:0px;
+  font-family:var(--body);font-weight:400;color:var(--ink);font-size:18px;line-height:1.65;-webkit-text-size-adjust:100%}
+.ekwp *,.ekwp *::before,.ekwp *::after{box-sizing:border-box}
+.ekwp p{margin:0 0 1em}
+.ekwp a{color:var(--p);text-underline-offset:3px}
+.ekwp h2,.ekwp h3{font-family:var(--body);font-weight:700;color:var(--ink);letter-spacing:-.01em;margin:0}
+.ekwp h2{font-size:clamp(1.7rem,1.2rem + 2vw,2.5rem);line-height:1.12;margin-bottom:.6em}
+.ekwp h3{font-size:1.25rem;line-height:1.25;margin:1.6em 0 .5em}
+.ekwp strong{font-weight:700}
+
+/* layout */
+.ekwp-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media (min-width:1024px){.ekwp-wrap{grid-template-columns:220px minmax(0,1fr);gap:56px}}
+.ekwp-main{min-width:0;max-width:760px}
+
+/* menu */
+.ekwp-nav{position:sticky;top:var(--top);z-index:20;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0;padding:0}
+.ekwp-nav-in{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.ekwp-nav-in::-webkit-scrollbar{display:none}
+.ekwp-nav-label{display:none}
+.ekwp-nav a{flex:none;scroll-snap-align:start;font-family:var(--mono);font-size:.78rem;line-height:1;text-decoration:none;color:var(--ink);background:var(--lav);border:1px solid transparent;border-radius:999px;padding:10px 14px;white-space:nowrap;transition:background .15s,color .15s}
+.ekwp-nav a:hover{background:var(--lav2)}
+.ekwp-nav a.is-active{background:var(--p);color:#fff}
+@media (min-width:1024px){
+  .ekwp-nav{align-self:start;top:calc(var(--top) + 24px);margin:0;padding:0;border:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .ekwp-nav-in{flex-direction:column;gap:2px;overflow:visible;padding:0;border-left:2px solid var(--line)}
+  .ekwp-nav-label{display:block;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);padding:0 0 10px 16px}
+  .ekwp-nav a{background:none;border-radius:0;padding:8px 0 8px 16px;margin-left:-2px;border-left:2px solid transparent;font-size:.82rem;white-space:normal;line-height:1.3}
+  .ekwp-nav a:hover{background:none;color:var(--p)}
+  .ekwp-nav a.is-active{background:none;color:var(--p);border-left-color:var(--p);font-weight:700}
+}
+
+/* sections */
+.ekwp-sec{padding:56px 0 8px;scroll-margin-top:calc(var(--top) + 76px);border-bottom:1px solid var(--line)}
+.ekwp-sec:last-child{border-bottom:0}
+@media (min-width:1024px){.ekwp-sec{scroll-margin-top:calc(var(--top) + 24px);padding-top:64px}}
+.ekwp-eye{display:inline-block;font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--p);margin-bottom:12px}
+.ekwp-lead{font-size:1.2rem;line-height:1.55}
+
+/* stat tiles */
+.ekwp-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:28px 0 8px}
+@media (min-width:700px){.ekwp-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ekwp-stat{background:var(--lav);border-radius:16px;padding:16px}
+.ekwp-stat b{display:block;font-size:1.65rem;line-height:1.05;color:var(--p);font-weight:700;margin-bottom:6px}
+.ekwp-stat span{display:block;font-size:.84rem;line-height:1.35;color:var(--mute)}
+.ekwp-stats.is-dark .ekwp-stat{background:var(--sand)}
+.ekwp-stats.is-dark .ekwp-stat b{color:var(--ember)}
+
+/* steps */
+.ekwp-steps{list-style:none;padding:0;margin:20px 0 24px;display:grid;gap:12px;counter-reset:st}
+.ekwp-steps>li{counter-increment:st;position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 20px 18px 68px}
+.ekwp-steps>li::before{content:counter(st);position:absolute;left:18px;top:18px;width:34px;height:34px;border-radius:50%;background:var(--p);color:#fff;font-family:var(--mono);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.ekwp-steps>li>p:last-child{margin-bottom:0}
+.ekwp-steps h3{margin:2px 0 6px;font-size:1.15rem}
+.ekwp-sub{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.ekwp-sub li{background:var(--lav);border-radius:12px;padding:14px 16px;font-size:.95rem}
+@media (max-width:520px){.ekwp-steps>li{padding:64px 18px 16px}.ekwp-steps>li::before{top:18px}}
+
+/* tier cards */
+.ekwp-tiers{display:grid;gap:12px;margin:20px 0 28px}
+@media (min-width:760px){.ekwp-tiers{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ekwp-tier{border:2px solid var(--line);border-radius:18px;padding:18px;background:#fff}
+.ekwp-tier .n{font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--p)}
+.ekwp-tier h3{margin:4px 0 8px;font-size:1.2rem}
+.ekwp-tier p{font-size:.92rem;line-height:1.5;margin:0;color:#2c2a36}
+.ekwp-tier:nth-child(3){border-color:var(--p)}
+
+/* credit table */
+.ekwp-tablewrap{overflow-x:auto;margin:16px 0 28px;border:2px solid var(--p);border-radius:18px}
+.ekwp table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:460px}
+.ekwp th{background:var(--p);color:#fff;text-align:left;padding:12px 14px;font-weight:700;font-family:var(--mono);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+.ekwp td{padding:12px 14px;border-top:1px solid var(--line)}
+.ekwp tbody tr:nth-child(even) td{background:var(--lav)}
+.ekwp th:not(:first-child),.ekwp td:not(:first-child){text-align:center;white-space:nowrap}
+.ekwp td:last-child{font-weight:700;color:var(--p)}
+
+/* callouts */
+.ekwp-note{background:var(--lav);border-left:4px solid var(--p);border-radius:0 14px 14px 0;padding:16px 18px;margin:20px 0}
+.ekwp-note p:last-child{margin:0}
+.ekwp-pull{font-size:1.35rem;line-height:1.35;font-weight:700;color:var(--p);margin:24px 0;padding-left:18px;border-left:4px solid var(--ember)}
+.ekwp-close{background:var(--p);color:#fff;border-radius:24px;padding:32px 24px;margin:56px 0 0}
+.ekwp-close h2{color:#fff}
+.ekwp-close p{color:#eeeaff}
+.ekwp-close .ekwp-eye{color:#cfc8ff}
+.ekwp-close strong{color:#fff}
+@media (min-width:760px){.ekwp-close{padding:44px 44px 30px}}
+
+/* FAQ */
+.ekwp-faq{border-top:1px solid var(--line);margin-top:20px}
+.ekwp-faq details{border-bottom:1px solid var(--line)}
+.ekwp-faq summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:flex-start;justify-content:space-between;padding:20px 0;font-weight:700;font-size:1.08rem;line-height:1.35}
+.ekwp-faq summary::-webkit-details-marker{display:none}
+.ekwp-faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--lav);color:var(--p);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:1.2rem;line-height:1;transition:transform .2s,background .2s}
+.ekwp-faq details[open] summary::after{content:"−";background:var(--p);color:#fff}
+.ekwp-faq summary:hover{color:var(--p)}
+.ekwp-faq .a{padding:0 0 18px;font-size:1rem}
+.ekwp-faq .a ul{padding-left:1.1em;margin:0 0 1em}
+.ekwp-faq .a li{margin-bottom:.5em}
+.ekwp-faqtools{display:flex;justify-content:flex-end;margin-top:-8px}
+.ekwp-btn{font-family:var(--mono);font-size:.78rem;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--ink)}
+.ekwp-btn:hover{border-color:var(--p);color:var(--p)}
+
+/* sources */
+.ekwp-src summary{cursor:pointer;font-family:var(--mono);font-size:.85rem;padding:14px 0;color:var(--p)}
+.ekwp-src ol{font-size:.88rem;line-height:1.5;padding-left:1.4em;margin:0 0 20px}
+.ekwp-src li{margin-bottom:.45em;word-break:break-word}
+
+/* back to top */
+.ekwp-top{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border-radius:50%;background:var(--p);color:#fff !important;display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:var(--mono);font-size:1.1rem;box-shadow:0 4px 14px rgba(49,33,163,.35);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.ekwp-top.is-on{opacity:1;pointer-events:auto;transform:none}
+
+/* calculator */
+.ekwf{--ek-purple:#3121a3;--ek-ink:#1d1b26;--ek-soft:#efedfb;--ek-line:#dcd7f2;font-family:var(--body);color:var(--ek-ink);line-height:1.5;margin:28px 0 8px}
+.ekwf .ek-card{border:2px solid var(--ek-purple);border-radius:22px;overflow:hidden;background:#fff}
+.ekwf .ek-top{background:var(--ek-purple);color:#fff;padding:22px 24px}
+.ekwf .ek-top h3{font-weight:700;font-size:1.5rem;line-height:1.15;margin:0 0 6px;color:#fff}
+.ekwf .ek-top p{margin:0;font-size:.92rem;color:#e6e2ff}
+.ekwf .ek-form{padding:22px 24px;display:grid;gap:18px}
+.ekwf .ek-lbl{display:block;font-family:var(--mono);font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.ekwf .ek-hint{font-size:.82rem;color:var(--mute);margin-top:6px}
+.ekwf .ek-money{position:relative}
+.ekwf .ek-money span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700}
+.ekwf input[type=text]{width:100%;font:inherit;font-size:1.1rem;padding:13px 14px 13px 30px;border:2px solid var(--ek-line);border-radius:12px;background:var(--ek-soft);color:var(--ek-ink)}
+.ekwf input[type=text]:focus,.ekwf select:focus{outline:none;border-color:var(--ek-purple)}
+.ekwf select{width:100%;font:inherit;font-size:1rem;padding:13px 14px;border:2px solid var(--ek-line);border-radius:12px;background:var(--ek-soft);color:var(--ek-ink)}
+.ekwf .ek-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.ekwf .ek-tiers button{font:inherit;font-size:.82rem;line-height:1.25;padding:11px 6px;border:2px solid var(--ek-line);border-radius:12px;background:#fff;color:var(--ek-ink);cursor:pointer;text-align:center}
+.ekwf .ek-tiers button b{display:block;font-size:1rem}
+.ekwf .ek-tiers button[aria-pressed=true]{background:var(--ek-purple);border-color:var(--ek-purple);color:#fff}
+.ekwf .ek-tierdesc{font-size:.86rem;background:var(--ek-soft);border-radius:12px;padding:11px 13px;margin-top:8px}
+.ekwf .ek-check{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;cursor:pointer}
+.ekwf .ek-check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--ek-purple);flex:none}
+.ekwf .ek-out{border-top:2px solid var(--ek-purple);padding:22px 24px;background:var(--ek-soft)}
+.ekwf .ek-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ekwf .ek-stat{background:#fff;border-radius:14px;padding:14px 16px;border:1px solid var(--ek-line)}
+.ekwf .ek-stat small{display:block;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.ekwf .ek-stat strong{display:block;font-size:2rem;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.ekwf .ek-stat.ek-you{background:var(--ek-purple);color:#fff;border-color:var(--ek-purple)}
+.ekwf .ek-stat.ek-you small{color:#ddd8ff}
+.ekwf .ek-bar{height:12px;border-radius:6px;background:#fff;border:1px solid var(--ek-line);margin:16px 0 6px;overflow:hidden}
+.ekwf .ek-bar i{display:block;height:100%;background:var(--ek-purple);border-radius:6px;transition:width .25s}
+.ekwf .ek-summary{font-size:1rem;margin:12px 0 0}
+.ekwf .ek-summary b{color:var(--ek-purple)}
+.ekwf .ek-note{font-size:.88rem;margin:8px 0 0;color:#3d3a52}
+.ekwf .ek-fine{font-size:.76rem;line-height:1.45;color:var(--mute);padding:14px 24px 18px;margin:0;border-top:1px solid var(--ek-line)}
+@media (max-width:560px){
+  .ekwf .ek-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ekwf .ek-row{grid-template-columns:1fr}
+  .ekwf .ek-top,.ekwf .ek-form,.ekwf .ek-out,.ekwf .ek-fine{padding-left:16px;padding-right:16px}
+  .ekwp{font-size:17px}
+}
+</style>
+
+<div class="ekwp-wrap">
+  <nav class="ekwp-nav" aria-label="On this page">
+    <div class="ekwp-nav-in">
+      <span class="ekwp-nav-label">On this page</span>
+      <a href="#wf-why">Why now</a>
+      <a href="#wf-plan">The plan</a>
+      <a href="#wf-cost">Can we afford it?</a>
+      <a href="#wf-save">How much I save</a>
+      <a href="#wf-calc">Calculator</a>
+      <a href="#wf-crews">Fire departments</a>
+      <a href="#wf-openspace">Open space</a>
+      <a href="#wf-check">Who checks the work</a>
+      <a href="#wf-longmont">Longmont</a>
+      <a href="#wf-faq">FAQs</a>
+      <a href="#wf-sources">Sources</a>
+    </div>
+  </nav>
+
+  <div class="ekwp-main">
+
+    <section class="ekwp-sec" id="wf-why">
+      <span class="ekwp-eye">Why now</span>
+      <h2>Getting serious about protecting Boulder County</h2>
+      <p class="ekwp-lead">Wildfire is one of the biggest threats facing Boulder County, and our current wildfire policy doesn’t go nearly far enough.</p>
+      <p>To be clear, Boulder County has done a lot of good work here. But good work at a slow pace isn’t going to cut it. Every year we wait is another year of dry fuel piling up, and another year of rolling the dice.</p>
+      <p>The unfortunate truth is that we can’t stop every fire. Nobody can promise that. What we can do is make sure that when a spark lands, it lands on a hardened home and a cleared yard instead of a pile of dry brush. We need to control what we can control, and this isn’t something we can assume will just happen on its own.</p>
+      <h3>We’re moving way too slow</h3>
+      <p>Voters stepped up in 2022 and approved a small wildfire sales tax, and it’s done good work. But it’s bringing in less than promised, and only a few hundred homes get certified each year. Thousands of homes in the mountains, and tens of thousands on the plains and in our cities have never even been assessed. At this pace we’re talking decades, and we don’t have that kind of time.</p>
+    </section>
+
+    <section class="ekwp-sec" id="wf-plan">
+      <span class="ekwp-eye">The plan</span>
+      <h2>Do the work, and it costs you next to nothing</h2>
+      <p>Here’s the deal. If you do the mitigation work on your property, this proposal costs you next to nothing, and for most people the work itself is free. If you don’t, you help pay for the crews that are protecting your neighbors and your community.</p>
+      <p>In January 2029, my first day in office, I’ll ask my fellow county commissioners to refer a question to the voters. Our community will decide whether to approve a dedicated wildfire mitigation property tax of about 4.5 mills, raising roughly $58 million a year.</p>
+      <div class="ekwp-stats">
+        <div class="ekwp-stat"><b>Free</b><span>Mitigation work by your local fire department</span></div>
+        <div class="ekwp-stat"><b>90%</b><span>Of this tax back, every year, once you’re certified</span></div>
+        <div class="ekwp-stat"><b>~$58M</b><span>A year for crews, grants and open space work</span></div>
+        <div class="ekwp-stat"><b>15 yrs</b><span>Then it ends, unless voters decide to keep it</span></div>
+      </div>
+      <h3>How does it work?</h3>
+      <ol class="ekwp-steps">
+        <li><h3>Your local fire department does the work, for free.</h3><p>The money goes straight to our local fire departments to hire mitigation crews. Those crews do the work on your property at no cost to you. In our cities and towns, they’ll go neighborhood by neighborhood, knock on doors and do the basic work on the spot in about half an hour. All you have to do is say yes.</p></li>
+        <li><h3>You get up to 90% of the tax back, every year.</h3><p>Once your property is certified, your bill drops. And on top of that, you should see savings on your homeowners insurance and can claim the state’s wildfire mitigation tax credit for the work.</p></li>
+        <li><h3>Grants cover the big jobs.</h3><p>Some of the most important hardening work is too big or too technical for a mitigation crew: replacing a wood shake roof with a Class A roof, putting in ember-resistant vents, or swapping out old siding and decks. Hardening grants pay for those upgrades, done by licensed local contractors, for free or at a reduced cost:</p>
+          <ul class="ekwp-sub">
+            <li><strong>Nobody gets priced out of a safe home.</strong> If you’re living paycheck to paycheck, on a fixed income, a senior or living with a disability, you shouldn’t have to choose between protecting your home and paying your bills. For you, the county covers the full cost of the work, no strings attached. And we start where the risk is highest: the mountains and foothills first, then moderate-risk areas, then the plains and our towns.</li>
+            <li><strong>Every homeowner gets help.</strong> Whether you’re in a cabin up Left Hand Canyon or a townhome in Longmont, grants are there to cut the cost of the bigger upgrades. The money follows risk, just like everything else in this plan, so the highest-risk homes go first and the work moves fast to reach every corner of the county.</li>
+          </ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="ekwp-sec" id="wf-cost">
+      <span class="ekwp-eye">The cost</span>
+      <h2>Can we afford another tax?</h2>
+      <p>Here’s the better question: can we afford not to? The Marshall Fire destroyed 1,084 homes and caused more than $2 billion in losses, by far the costliest fire in Colorado history. Roughly two-thirds of the families who lost their homes were underinsured.</p>
+      <div class="ekwp-stats is-dark">
+        <div class="ekwp-stat"><b>1,084</b><span>Homes destroyed in the Marshall Fire</span></div>
+        <div class="ekwp-stat"><b>$2B+</b><span>In losses, the costliest fire in Colorado history</span></div>
+        <div class="ekwp-stat"><b>~2 in 3</b><span>Families who lost their homes were underinsured</span></div>
+        <div class="ekwp-stat"><b>&lt;$3</b><span>A month for a typical townhome that does the work</span></div>
+      </div>
+      <p class="ekwp-pull">That’s what doing nothing costs.</p>
+      <p>And if you do the work, this costs you next to nothing, less than three bucks a month for a typical townhome. With state law now requiring insurers to recognize mitigation, a lot of families could end up actually saving money.</p>
+      <p>This doesn’t replace the wildfire sales tax voters already approved. That tax becomes the permanent foundation that keeps this work going for good.</p>
+      <p>And every detail, including exactly how the credits work, gets written into the ballot measure itself. You’ll know exactly what you’re voting on. No blank checks.</p>
+    </section>
+
+    <section class="ekwp-sec" id="wf-save">
+      <span class="ekwp-eye">Your savings</span>
+      <h2>How much do I save?</h2>
+      <p class="ekwp-lead">You can pay with your work or you can pay with your dollars. Either way, you’re protecting your neighbors.</p>
+      <p>There are three certification levels, and every property in the county can earn any of them.</p>
+      <div class="ekwp-tiers">
+        <div class="ekwp-tier"><span class="n">Tier 1</span><h3>Ember-Ready</h3><p>Clean gutters and roof, screened vents, nothing burnable in the first five feet or attached to the home</p></div>
+        <div class="ekwp-tier"><span class="n">Tier 2</span><h3>Hardened</h3><p>Tier 1, plus ember-resistant vents, gutter guards, a noncombustible section where a wood fence meets the home, the space under decks cleared out, and defensible space out to 30 feet or your property line</p></div>
+        <div class="ekwp-tier"><span class="n">Tier 3</span><h3>Fire-Adapted</h3><p>Tier 2, plus a Class A roof, ember-resistant siding and decks, and fuel reduction out to 100 feet or your property line</p></div>
+      </div>
+      <p>The work you have to do depends on where you live, the riskier your wildfire zone, the more you have to do, but if you’re in the highest-risk mountain and foothill zones you’ll have the most grant funding and direct assistance from mitigation crews available to you. In the highest risk zones the biggest credits come at Tier 3, but every step earns something, and grant funding and mitigation crews can help you get the work done and you should see real benefits on your homeowners insurance and state tax credits. Live in a city and just need to do a bit? Good news, there is still plenty of free help available and you too can see the property tax credits, state tax credits, and potential benefits on your homeowners insurance. Either way, you aren’t on your own anymore.</p>
+      <p>Here’s what each step earns on this tax, based on where you live:</p>
+      <div class="ekwp-tablewrap">
+        <table>
+          <thead><tr><th>Where you live</th><th>Tier 1</th><th>Tier 2</th><th>Tier 3</th></tr></thead>
+          <tbody>
+            <tr><td>Cities and towns</td><td>75%</td><td>85%</td><td>90%</td></tr>
+            <tr><td>Rural plains</td><td>50%</td><td>75%</td><td>90%</td></tr>
+            <tr><td>Moderate-risk areas</td><td>25%</td><td>75%</td><td>90%</td></tr>
+            <tr><td>Mountains and foothills (highest risk)</td><td>10%</td><td>50%</td><td>90%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The more you do, the more you save, and the same free crews are there to help you keep it up.</p>
+      <div class="ekwp-note"><p><strong>Small lot? No problem.</strong> Every distance in these tiers stops at your property line. You’re only responsible for the land you actually own, so a townhome or a downtown bungalow can reach the top tier through work on just the home itself.</p></div>
+      <div class="ekwp-note"><p><strong>And it’s better together.</strong> Fire spreads home to home, so a block that does the work together is a whole lot safer than one home doing it alone. When neighbors certify as a group, every certified home on that block can get 90% back, no HOA required.</p></div>
+      <p>What does that look like in real dollars? Take a median Boulder County home, around $756,000. The tax is about $210 a year if you do nothing. In town, that drops to about $52 at Tier 1 and about $31 at Tier 2. Up in the mountains, letting a crew clear defensible space around that same home (Tier 2) cuts the bill in half to about $105, and Tier 3 gets it down to about $21. Yes, mountain families have the biggest job, but the crews do most of that work for free.</p>
+
+      <div id="wf-calc" class="ekwp-sec" style="padding:0;border:0">
+      <div id="ekwf" class="ekwf">
+        <div class="ek-card">
+          <div class="ek-top">
+            <h3>What would I pay?</h3>
+            <p>Put in your home’s value, where you live and how much work you’ve done. See what this tax costs you, and how much you get back.</p>
+          </div>
+          <div class="ek-form">
+            <div>
+              <label class="ek-lbl" for="ekwf-value">Your home’s market value</label>
+              <div class="ek-money"><span>$</span><input id="ekwf-value" type="text" inputmode="numeric" autocomplete="off" value="756,000"></div>
+              <div class="ek-hint">Use the actual value on your county assessment notice. The median Boulder County home is around $756,000.</div>
+            </div>
+            <div>
+              <label class="ek-lbl" for="ekwf-zone">Where you live</label>
+              <select id="ekwf-zone">
+                <option value="city">Cities and towns</option>
+                <option value="plains">Rural plains</option>
+                <option value="moderate">Moderate-risk areas</option>
+                <option value="mountain">Mountains and foothills (highest risk)</option>
+              </select>
+            </div>
+            <div>
+              <span class="ek-lbl" id="ekwf-tierlbl">Your certification tier</span>
+              <div class="ek-tiers" role="group" aria-labelledby="ekwf-tierlbl">
+                <button type="button" data-tier="0" aria-pressed="true"><b>None</b>No work done</button>
+                <button type="button" data-tier="1" aria-pressed="false"><b>Tier 1</b>Ember-Ready</button>
+                <button type="button" data-tier="2" aria-pressed="false"><b>Tier 2</b>Hardened</button>
+                <button type="button" data-tier="3" aria-pressed="false"><b>Tier 3</b>Fire-Adapted</button>
+              </div>
+              <div class="ek-tierdesc" id="ekwf-tierdesc" aria-live="polite"></div>
+            </div>
+            <label class="ek-check"><input type="checkbox" id="ekwf-block"><span>My block certified together (at least 8 neighboring homes, 80% of them certified)</span></label>
+          </div>
+          <div class="ek-out" aria-live="polite">
+            <div class="ek-row">
+              <div class="ek-stat"><small>If you do nothing</small><strong id="ekwf-full">$210/yr</strong></div>
+              <div class="ek-stat ek-you"><small>What you’d pay</small><strong id="ekwf-net">$210/yr</strong></div>
+            </div>
+            <div class="ek-bar" aria-hidden="true"><i id="ekwf-bar" style="width:100%"></i></div>
+            <p class="ek-summary" id="ekwf-summary"></p>
+            <p class="ek-note" id="ekwf-note"></p>
+          </div>
+          <p class="ek-fine">This is an estimate for residential property under the proposed wildfire mitigation levy of about 4.5 mills. It uses Colorado’s 2026 assessment rules for local governments: 10% off the first $700,000 of value, then a 6.8% assessment rate. Final numbers depend on the ballot measure and future assessment rates. Savings on homeowners insurance and the state’s wildfire mitigation tax credit come on top of this and aren’t counted here.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <section class="ekwp-sec" id="wf-crews">
+      <span class="ekwp-eye">Fire departments</span>
+      <h2>Our fire departments do the work</h2>
+      <p class="ekwp-lead">Who better to do this work than the people who already know our communities?</p>
+      <p>Every fire department and district in Boulder County, including city departments, can apply for contracts to hire mitigation crews. These crews can also be trained as firefighters, which means when a wildfire does break out, we’ve got more people on the line, faster.</p>
+      <p>The process is pretty simple. Departments get grant funding based entirely on documented mitigation results, not on any other fire department goal. How they hire, train and staff is up to them. The county measures outcomes, not operations. When crews get pulled to fight a wildfire (any wildland or vegetation fire, including homes burning as part of one), that’s taken into account at renewal. But using these crews to cover regular calls, medical calls or city structure fires doesn’t count as a valid use of these funds. And if a crew paid for by this tax gets reimbursed by another agency for a deployment outside of the county that money comes back to the county. Nobody gets paid twice.</p>
+      <div class="ekwp-note"><p>This money adds to what departments and cities already spend on mitigation. It doesn’t replace it.</p></div>
+    </section>
+
+    <section class="ekwp-sec" id="wf-openspace">
+      <span class="ekwp-eye">Open space</span>
+      <h2>What about our Open Space?</h2>
+      <p>Time for the scare tactics... Some of the least mitigated, most fire-prone land in Boulder County is county open space, sitting right up against the neighborhoods we live in. It isn’t fair for the county to turn around and tell homeowners to clean up their property while its own land next door stays overgrown. We have to address this on open space lands first and foremost. That means getting serious, immediately, about the biggest threats to our communities.</p>
+      <p>To be clear, by no means should all of our open space be fully mitigated. Fire is a natural and healthy part of our environment. The goal is managed buffers where open space meets homes, appropriate access for fire departments, and, of course, our beloved natural landscape beyond.</p>
+      <p>We aren’t going to micromanage how the work gets done, but common sense must be applied. Spraying dangerous herbicides that have been linked to cancer is a nonsensical solution. We can use grazing, mowing, thinning and any number of other processes to address weed mitigation and fire resilience, but poisoning the very lands and people we are trying to protect runs counter to our goal.</p>
+      <p>City-owned land can be mitigated too, including city open space and ag land under conservation easements, using crews from city fire departments that receive this funding. City land gets held to the exact same standards and the exact same audits as county land.</p>
+    </section>
+
+    <section class="ekwp-sec" id="wf-check">
+      <span class="ekwp-eye">Accountability</span>
+      <h2>Who’s checking the work?</h2>
+      <p>If the same people doing the work are also the ones grading it, that’s a problem, and you deserve better. So we split the jobs up. You and your local fire department do the work, and Wildfire Partners checks it and signs off on your home.</p>
+      <p>To keep the process transparent, an independent third-party reviewer will spot-check a random sample of certified homes and every acre of treated land, report to a committee of residents, and publish a report every year on the impacts and outcomes of this initiative.</p>
+      <p>That report comes with a public map showing what’s done, what’s next and what’s running behind. Live next to county open space? You’ll be able to pull up that map and see exactly where things stand behind your home.</p>
+    </section>
+
+    <section class="ekwp-sec" id="wf-longmont">
+      <span class="ekwp-eye">Longmont and our cities</span>
+      <h2>What about Longmont?</h2>
+      <p>I live in downtown Longmont, so I know the question that’s coming: why should I pay for fire risk in the mountains? Well, you aren’t. This isn’t Longmont paying for the mountains. It’s every community in this county doing its part, and paying less when it does.</p>
+      <p>A family in Longmont, Louisville or central Boulder that hardens their home against embers has done the same job for their neighborhood as a family in the foothills clearing brush, and they earn the same credits. For a $450,000 townhome, the tax is about $124 a year if you do nothing. When a crew comes knocking, say yes, and one free visit to screen your vents and clear out the first five feet around your home gets that down to about $31.</p>
+      <p>And a big chunk of this money stays right here at home. Longmont Fire, and every other city department, can apply for crew contracts, and the grassland at the edges of our cities gets treated to the same standards as county land. That’s exactly where a fire like Marshall comes from.</p>
+      <p>The county can’t set building codes inside city limits, and no one is trying to. This credit simply gives every city homeowner a real reason to harden their home, without anybody forcing them to.</p>
+
+      <div class="ekwp-close">
+        <span class="ekwp-eye">The bottom line</span>
+        <h2>We can’t wait</h2>
+        <p>The scary part of this whole conversation is that anything is always possible. Nobody can promise there will never be another Marshall Fire. But we can stop leaving it to chance, and we can stop pretending the pace we’re on is good enough.</p>
+        <p>So here’s what this plan gets you: crews in our neighborhoods the very first year, free help doing the work, a lower tax bill when you do your part, a county that holds itself to the same standard it holds you to, and independent auditors making sure it all actually gets done. And you always get the final say on whether it’s working. Wherever you live in this county, you aren’t facing wildfire on your own anymore. <strong>Let’s get to work.</strong></p>
+      </div>
+    </section>
+
+    <section class="ekwp-sec" id="wf-faq">
+      <span class="ekwp-eye">FAQs</span>
+      <h2>Questions, answered</h2>
+      <div class="ekwp-faqtools"><button type="button" class="ekwp-btn" id="ekwp-faqall">Open all</button></div>
+      <div class="ekwp-faq">
+        <details id="faq-forever"><summary>Is this tax forever?</summary><div class="a">
+          <p>Nope. It sunsets after 15 years, running 2030 through 2044. After that, voters get to decide whether it worked, and whether to keep it going.</p>
+        </div></details>
+        <details id="faq-tabor"><summary>Does this follow TABOR?</summary><div class="a">
+          <p>Yes. Colorado’s Taxpayer’s Bill of Rights says no new tax without a vote of the people, and that’s exactly how this works. The commissioners can’t just put this tax in place. They can only ask you, and you decide.</p>
+          <ul>
+            <li><strong>Your vote, your call:</strong> the question goes on the November 2029 ballot, and nothing happens unless voters approve it.</li>
+            <li><strong>Plain-language ballot question:</strong> TABOR requires the question to start with “Shall Boulder County taxes be increased” and to say how much it raises in its first full year, so you’ll see the real dollar amount right on your ballot.</li>
+            <li><strong>A notice in your mailbox:</strong> before the election, every registered voter household gets a TABOR notice with the tax amount, the county’s recent spending and arguments for and against.</li>
+            <li><strong>The money stays with this work:</strong> the measure will be written as a voter-approved revenue change, so the money goes to wildfire mitigation and doesn’t get caught up in TABOR refunds.</li>
+            <li><strong>Outside the state property tax cap:</strong> Colorado’s 2024 property tax law caps how fast local property tax revenue can grow, but taxes that voters approve are left out of that cap. This tax doesn’t squeeze other county services.</li>
+            <li><strong>The credits are legal too:</strong> a 2024 state law, SB24-002, lets counties offer property tax credits like these, as long as they’re offered equally to everyone in a property class. The credit rules get written into the ballot measure itself, so you know exactly what you’re voting on.</li>
+            <li><strong>It ends when it says it ends:</strong> the 15-year sunset is part of the ballot question. Keeping it past 2044 takes another vote.</li>
+          </ul>
+        </div></details>
+        <details id="faq-insurance"><summary>Will doing the work actually lower my insurance?</summary><div class="a">
+          <p>It should. A 2025 state law, HB25-1182, requires insurance companies to recognize mitigation work. Insurers that don’t factor it into their risk models have to give a discount to homeowners who can show qualified mitigation, and they have to tell you which actions earn a discount and how much it’s worth. Some insurers in Colorado already offer 5% to 10% off for verified mitigation.</p>
+          <p>With the average Colorado homeowner paying more than $4,000 a year for insurance, that could mean a few hundred dollars back every year, a lot more than the $31 a typical townhome pays under this plan. The goal is for county certification to line up with what insurers already recognize, so one inspection works for both.</p>
+        </div></details>
+        <details id="faq-contracts"><summary>How do the fire department contracts work?</summary><div class="a">
+          <p>Departments start hiring and crews get to work as soon as this initiative is passed and funds are allocated. Contracts run for an initial two-year term, then three-year terms for the life of the tax. Every time a contract comes up for renewal, the money can move to where the risk is changing, whether that’s new development, updated fire risk maps or neighborhoods that still need work.</p>
+          <ul>
+            <li><strong>Who can apply:</strong> every paid and volunteer fire department and fire protection district in Boulder County, including city departments like Longmont Fire.</li>
+            <li><strong>What the money pays for:</strong> mitigation crews. Departments decide how they hire, train and staff them.</li>
+            <li><strong>How departments are judged:</strong> entirely on documented mitigation results, checked by the independent auditor. Not response times, call volume or any other fire department goal.</li>
+            <li><strong>Fighting wildfires:</strong> when crews get pulled to a wildfire (any wildland or vegetation fire, including homes burning as part of one), that time is taken into account at renewal.</li>
+            <li><strong>What counts against a department:</strong> using these crews to cover regular calls, medical calls or city structure fires.</li>
+            <li><strong>Out-of-county deployments:</strong> if another agency reimburses a department for crew time this tax already paid for, that money comes back to the county. Nobody gets paid twice.</li>
+            <li><strong>No replacing existing budgets:</strong> this money adds to what departments and cities already spend on mitigation. It doesn’t replace it.</li>
+          </ul>
+        </div></details>
+        <details id="faq-openspace"><summary>How does the open space work get funded, and who keeps it up?</summary><div class="a">
+          <p>The money follows risk, and it comes up front. The open space sitting closest to homes in the riskiest areas gets treated first, and most of the open space funding gets spent in the early years, so the most dangerous edges get cleared right away and not a decade from now.</p>
+          <ul>
+            <li><strong>Where the money goes first:</strong> buffers where open space meets neighborhoods, ranked by fire risk and how close homes are. That means the foothills and the grassland at the edges of our towns, where a fire like Marshall starts.</li>
+            <li><strong>Front-loaded:</strong> the heavy lifting happens in the first years of the tax. After that, the funding drops down to upkeep.</li>
+            <li><strong>How the work gets done:</strong> grazing, mowing, thinning and other proven methods, picked by the people who know that land. Prescribed burns are allowed when a fire department decides conditions are right and follows national safety standards. Spraying herbicides isn’t part of the plan.</li>
+            <li><strong>Keeping it up:</strong> brush grows back, so treated land gets re-checked and touched up on a regular cycle. The new tax pays for that for its 15 years, and after that the wildfire sales tax takes over so the work doesn’t grow back.</li>
+            <li><strong>Checking the work:</strong> the independent auditor checks every acre of treated county and city land, and progress shows up on the public map.</li>
+            <li><strong>City land:</strong> same standards, same audits, done by city fire department crews.</li>
+          </ul>
+        </div></details>
+        <details id="faq-compare"><summary>How does this compare to what other places are doing?</summary><div class="a">
+          <p>Pretty well, actually. Our tiers line up with Wildfire Prepared Home, the national standard from the Insurance Institute for Business &amp; Home Safety that insurers use. Their Essential level is all about stopping embers, like our Tiers 1 and 2, and their Enhanced level adds protection from flames and heat, like our Tier 3. When a home also meets their standard, the county will note it, so the same work can help with your insurance too.</p>
+          <p>Scaling the work to the risk where you live matches Colorado’s new statewide wildfire building code, and putting grant money toward lower-income households in the highest-risk areas first is how California runs its home hardening program.</p>
+          <p>The one new piece is paying people back through their property tax bill. Nobody else does it quite this way. But in real dollars, the savings are right in line with what other places offer, like California’s insurance discounts or Douglas County’s 50% cost share for mitigation, and here they stack on top of free crews, grants, state tax credits and insurance savings.</p>
+        </div></details>
+        <details id="faq-checks"><summary>Who checks the work, and how?</summary><div class="a">
+          <p>Fire department crews do the work. Wildfire Partners, the county’s home mitigation program, certifies homes at each tier. For Tier 1 that can be as simple as sending in photos for a virtual inspection, so nobody’s waiting months for someone to drive out. An independent university partner then audits a random sample of certified homes, plus every acre of treated county and city land, under a contract with real deadlines. If a university can’t turn results around fast enough, that work goes to a Colorado-based private firm. The auditor reports to a citizen oversight committee, which reviews the spending and progress every year and publishes what it finds.</p>
+        </div></details>
+        <details id="faq-salestax"><summary>What happens to the wildfire sales tax we already have?</summary><div class="a">
+          <p>It stays. The wildfire sales tax voters approved in 2022 becomes the permanent foundation of this plan, and the new property tax is the push that gets the big work done fast. Here’s how the work splits up:</p>
+          <ul>
+            <li><strong>The sales tax (permanent):</strong> Wildfire Partners, the county’s home mitigation program; home certification; education and outreach; community chipping; and the long-term upkeep of county open space once the heavy lifting is done.</li>
+            <li><strong>The new property tax (15 years):</strong> fire department mitigation crews, hardening grants for roofs, vents and siding, the first serious round of open space work near homes, and the independent audits.</li>
+            <li><strong>After the new tax ends:</strong> the sales tax is still there to keep certifications current and open space buffers maintained, so the work we did doesn’t grow back.</li>
+          </ul>
+        </div></details>
+        <details id="faq-certification"><summary>How long does certification last?</summary><div class="a">
+          <p>Three years. Here’s how it works:</p>
+          <ul>
+            <li><strong>Getting certified:</strong> Wildfire Partners checks your home and signs off at the tier you’ve reached. For Tier 1 that can be as simple as sending in photos for a virtual inspection, so nobody’s waiting months for someone to drive out.</li>
+            <li><strong>Staying certified:</strong> a quick photo check-in every year to show things are being kept up, like gutters cleared and nothing piled up against your home.</li>
+            <li><strong>Every three years:</strong> a full re-check, because brush grows back and mitigation isn’t a one-and-done deal. The same free crews can help you get ready.</li>
+            <li><strong>Moving up:</strong> you can go for a higher tier anytime, and your credit goes up once you’re certified at the new tier.</li>
+            <li><strong>If things slip:</strong> you get time to fix it, with help from a crew, before your credit changes.</li>
+            <li><strong>Why nobody gets 100% back:</strong> every certified property still chips in a little to keep the crews running for everyone.</li>
+          </ul>
+        </div></details>
+        <details id="faq-neighborhood"><summary>How does neighborhood certification work?</summary><div class="a">
+          <p>It’s how neighbors get rewarded for doing the work together.</p>
+          <ul>
+            <li><strong>Who can apply:</strong> any group of at least eight homes next to each other. No HOA required. Neighbors, an HOA or a neighborhood group can organize it.</li>
+            <li><strong>What it takes:</strong> at least 80% of the homes in the group certified at Tier 1 in cities and towns, or Tier 2 everywhere else.</li>
+            <li><strong>What you get:</strong> every certified home in the group gets 90% back.</li>
+            <li><strong>Keeping it:</strong> the block gets re-checked every three years, just like individual homes. If the group drops below 80%, each home keeps the credit for its own tier.</li>
+            <li><strong>Getting help:</strong> crews can work a whole block at once, which is faster than going home by home.</li>
+            <li><strong>Insurance:</strong> it lines up with the national Firewise USA program, so a certified block is well on its way to the neighborhood-level insurance discounts that state law now covers.</li>
+          </ul>
+        </div></details>
+      </div>
+    </section>
+
+    <section class="ekwp-sec" id="wf-sources">
+      <details class="ekwp-src">
+        <summary>Sources (21)</summary>
+        <ol>
+          <li><a href="https://assets.bouldercounty.gov/wp-content/uploads/2025/09/cpp-wildfire-mitigation-tax-2024-annual-report.pdf" target="_blank" rel="noopener">Boulder County Wildfire Mitigation Tax 2024 Annual Report</a></li>
+          <li><a href="https://bouldercounty.gov/government/county-ballot-measures/2022-ballot-measures/" target="_blank" rel="noopener">Boulder County 2022 ballot measures (1A)</a></li>
+          <li><a href="https://bouldercounty.gov/disasters/wildfires/wildfire-mitigation/wildfire-mitigation-sales-tax-1a-programs/" target="_blank" rel="noopener">Wildfire Mitigation Sales Tax 1A programs</a></li>
+          <li><a href="https://bouldercounty.gov/news/wildfire-partners-data-shows-strong-growth-in-wildfire-mitigation-efforts-across-boulder-county-fire-districts/" target="_blank" rel="noopener">Wildfire Partners home assessment and certification data</a></li>
+          <li><a href="https://assets.bouldercounty.gov/wp-content/uploads/2026/01/resolution-2025-059-levying-general-property-taxes.pdf" target="_blank" rel="noopener">Boulder County Resolution 2025-059, 2025 assessed valuation</a></li>
+          <li><a href="https://dpt.colorado.gov/residential-local-government-assessment-rate" target="_blank" rel="noopener">Colorado residential local government assessment rate</a></li>
+          <li><a href="https://www.census.gov/quickfacts/fact/table/bouldercountycolorado" target="_blank" rel="noopener">U.S. Census QuickFacts, Boulder County</a></li>
+          <li><a href="https://leg.colorado.gov/bills/SB24-002" target="_blank" rel="noopener">SB24-002, local government property tax credits and rebates</a></li>
+          <li><a href="https://leg.colorado.gov/bills/SB24-233" target="_blank" rel="noopener">SB24-233, property tax</a></li>
+          <li><a href="https://coloradosun.com/2022/01/06/marshall-fire-how-many-homes-destroyed/" target="_blank" rel="noopener">Colorado Sun: Marshall Fire destroyed 1,084 homes</a></li>
+          <li><a href="https://www.insurancejournal.com/news/west/2022/10/31/692490.htm" target="_blank" rel="noopener">Insurance Journal: Marshall Fire losses top $2 billion</a></li>
+          <li><a href="https://www.cpr.org/2022/05/02/most-people-who-lost-homes-in-the-marshall-fire-were-underinsured-colorado-insurance-regulators-say" target="_blank" rel="noopener">CPR: Most Marshall Fire homeowners were underinsured</a></li>
+          <li><a href="https://content.govdelivery.com/accounts/CODORA/bulletins/42e8cde" target="_blank" rel="noopener">Colorado Division of Insurance: HB25-1182 mitigation discounts</a></li>
+          <li><a href="https://www.berkleyone.com/wp-content/uploads/2026/06/CO-Website-Notice-2026-06.pdf" target="_blank" rel="noopener">Berkley One Colorado mitigation discount notice</a></li>
+          <li><a href="https://insurify.com/homeowners-insurance/news/colorado-wildfire-mitigation-incentives/" target="_blank" rel="noopener">Insurify: Colorado homeowners insurance costs</a></li>
+          <li><a href="https://www.placer.ca.gov/5739/Firewise-Community-Program" target="_blank" rel="noopener">Firewise USA site requirements</a></li>
+          <li><a href="https://ibhs.org/ibhs-news-releases/ibhs-rounds-out-wildfire-prepared-program-with-neighborhood-and-multifamily-standards-updates-home-requirements/" target="_blank" rel="noopener">IBHS: Wildfire Prepared Essential and Enhanced levels</a></li>
+          <li><a href="https://www.centennialco.gov/Government/Departments/Building/Colorado-Wildfire-Resiliency-Code" target="_blank" rel="noopener">Colorado Wildfire Resiliency Code zone requirements</a></li>
+          <li><a href="https://www.sandiegocounty.gov/content/sdc/sdcfa/crr-main-menu/ca-wildfire-mitigation-program-.html" target="_blank" rel="noopener">California Wildfire Mitigation Program home hardening</a></li>
+          <li><a href="https://www.insurancebusinessmag.com/us/news/catastrophe/california-sets-first-statewide-zone-0-wildfire-standard--but-compliance-does-not-guarantee-a-disco-586877.aspx" target="_blank" rel="noopener">California Safer from Wildfires discounts</a></li>
+          <li><a href="https://www.douglas.co.us/?p=180202" target="_blank" rel="noopener">Douglas County wildfire mitigation cost share</a></li>
+        </ol>
+      </details>
+    </section>
+
+  </div>
+</div>
+
+<a class="ekwp-top" href="#ekwp" aria-label="Back to top">&uarr;</a>
+
+<script>
+(function(){
+  var root = document.getElementById('ekwp');
+  if (!root || root.dataset.ready) return; root.dataset.ready = '1';
+
+  /* offset for a fixed site header, if one is showing */
+  function headerOffset(){
+    var h = document.querySelector('header#header, .header');
+    if (!h) return 0;
+    var cs = getComputedStyle(h);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return 0;
+    if (cs.position === 'fixed' || cs.position === 'sticky') return Math.round(h.getBoundingClientRect().height);
+    return 0;
+  }
+  function setTop(){ root.style.setProperty('--top', headerOffset() + 'px'); }
+  setTop(); window.addEventListener('resize', setTop);
+
+  /* menu: smooth scroll + active section */
+  var nav = root.querySelector('.ekwp-nav-in');
+  var links = [].slice.call(root.querySelectorAll('.ekwp-nav a'));
+  var targets = links.map(function(a){ return root.querySelector(a.getAttribute('href')); });
+  function navHeight(){ return window.innerWidth >= 1024 ? 0 : root.querySelector('.ekwp-nav').offsetHeight; }
+  links.forEach(function(a, i){
+    a.addEventListener('click', function(e){
+      var t = targets[i]; if (!t) return;
+      e.preventDefault();
+      if (t.tagName === 'DETAILS') t.open = true;
+      var y = t.getBoundingClientRect().top + window.pageYOffset - headerOffset() - navHeight() - 12;
+      lockUntil = Date.now() + 1200; setActive(i);
+      window.scrollTo({ top: y, behavior: 'smooth' });
+      if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+  var current = -1, lockUntil = 0;
+  function setActive(i){
+    if (i === current) return; current = i;
+    links.forEach(function(a, j){ a.classList.toggle('is-active', j === i); if (j === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    var a = links[i];
+    if (a && window.innerWidth < 1024 && nav) {
+      var left = a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2;
+      nav.scrollTo({ left: left, behavior: 'smooth' });
+    }
+  }
+  var ticking = false;
+  function onScroll(){
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function(){
+      ticking = false;
+      var line = headerOffset() + navHeight() + window.innerHeight * 0.25, idx = -1;
+      var atEnd = window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 4;
+      for (var i = 0; i < targets.length; i++) {
+        var tt = targets[i] && targets[i].getBoundingClientRect().top;
+        if (tt <= line || (atEnd && tt < window.innerHeight * 0.85)) idx = i;
+      }
+      if (Date.now() > lockUntil) setActive(idx);
+      var top = root.querySelector('.ekwp-top');
+      var r = root.getBoundingClientRect();
+      top.classList.toggle('is-on', r.top < -400 && r.bottom > window.innerHeight * 0.6);
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  root.querySelector('.ekwp-top').addEventListener('click', function(e){
+    e.preventDefault();
+    window.scrollTo({ top: root.getBoundingClientRect().top + window.pageYOffset - headerOffset() - 20, behavior: 'smooth' });
+  });
+
+  /* FAQ: open all / close all, and open a question from the URL */
+  var faqs = [].slice.call(root.querySelectorAll('.ekwp-faq details'));
+  var allBtn = root.querySelector('#ekwp-faqall');
+  function syncBtn(){ allBtn.textContent = faqs.every(function(d){ return d.open; }) ? 'Close all' : 'Open all'; }
+  allBtn.addEventListener('click', function(){ var open = !faqs.every(function(d){ return d.open; }); faqs.forEach(function(d){ d.open = open; }); syncBtn(); });
+  faqs.forEach(function(d){ d.addEventListener('toggle', syncBtn); });
+  if (location.hash) {
+    var h = root.querySelector(location.hash);
+    if (h && h.tagName === 'DETAILS') { h.open = true; setTimeout(function(){ h.scrollIntoView(); }, 300); }
+  }
+
+  /* calculator */
+  var c = root.querySelector('#ekwf');
+  var MILLS = 4.5, RATE = 0.068, REDUCTION = 0.10, REDUCTION_CAP = 700000;
+  var CREDITS = { city:[0,.75,.85,.90], plains:[0,.50,.75,.90], moderate:[0,.25,.75,.90], mountain:[0,.10,.50,.90] };
+  var BLOCK_MIN_TIER = { city:1, plains:2, moderate:2, mountain:2 };
+  var TIER_TEXT = [
+    'No certification yet. Free crews can help you get started.',
+    'Tier 1, Ember-Ready: clean gutters and roof, screened vents, nothing burnable in the first five feet or attached to the home.',
+    'Tier 2, Hardened: Tier 1, plus ember-resistant vents, gutter guards, a noncombustible section where a wood fence meets the home, the space under decks cleared out, and defensible space out to 30 feet or your property line.',
+    'Tier 3, Fire-Adapted: Tier 2, plus a Class A roof, ember-resistant siding and decks, and fuel reduction out to 100 feet or your property line.'
+  ];
+  var TIER_NAME = ['no certification','Tier 1','Tier 2','Tier 3'];
+  var $ = function(id){ return c.querySelector('#' + id); };
+  var valueEl = $('ekwf-value'), zoneEl = $('ekwf-zone'), blockEl = $('ekwf-block');
+  var tierBtns = c.querySelectorAll('.ek-tiers button');
+  var tier = 0;
+  function money(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+  function parseValue(){ var n = parseFloat(String(valueEl.value).replace(/[^0-9.]/g, '')); return isFinite(n) && n > 0 ? n : 0; }
+  function fullTax(v){ return (v - REDUCTION * Math.min(v, REDUCTION_CAP)) * RATE * MILLS / 1000; }
+  function update(){
+    var v = parseValue(), zone = zoneEl.value, credit = CREDITS[zone][tier], note = '';
+    if (blockEl.checked) {
+      if (tier >= BLOCK_MIN_TIER[zone]) credit = .90;
+      else note = 'Neighborhood certification needs each home at ' + TIER_NAME[BLOCK_MIN_TIER[zone]] + ' or higher ' + (zone === 'city' ? 'in cities and towns.' : 'outside cities and towns.') + ' Pick a higher tier to see the block credit.';
+    }
+    var full = fullTax(v), net = full * (1 - credit), saved = full - net;
+    $('ekwf-full').textContent = money(full) + '/yr';
+    $('ekwf-net').textContent = money(net) + '/yr';
+    $('ekwf-bar').style.width = (full > 0 ? Math.max(2, net / full * 100) : 100) + '%';
+    $('ekwf-tierdesc').textContent = TIER_TEXT[tier];
+    if (!v) $('ekwf-summary').textContent = 'Enter your home’s value to see your estimate.';
+    else if (credit === 0) $('ekwf-summary').innerHTML = 'That’s about <b>' + money(full / 12) + ' a month</b>. Get certified and you could get up to <b>' + money(full * .9) + '</b> of it back every year.';
+    else $('ekwf-summary').innerHTML = 'You get <b>' + Math.round(credit * 100) + '% back</b>, a savings of <b>' + money(saved) + ' a year</b>. You’d pay about <b>' + money(net / 12) + ' a month</b>, or ' + money(net * 15) + ' over the 15-year life of the tax.';
+    if (!note && tier > 0 && tier < 3 && v && credit < CREDITS[zone][3]) note = 'Reach Tier 3 and you’d pay about ' + money(full * (1 - CREDITS[zone][3])) + ' a year.';
+    $('ekwf-note').textContent = note;
+  }
+  valueEl.addEventListener('input', function(){
+    var digits = valueEl.value.replace(/[^0-9]/g, '').slice(0, 10);
+    valueEl.value = digits ? Number(digits).toLocaleString('en-US') : '';
+    update();
+  });
+  zoneEl.addEventListener('change', update);
+  blockEl.addEventListener('change', update);
+  [].forEach.call(tierBtns, function(b){
+    b.addEventListener('click', function(){
+      tier = Number(b.dataset.tier);
+      [].forEach.call(tierBtns, function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      update();
+    });
+  });
+  update();
+})();
+</script>
+</div>
