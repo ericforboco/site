@@ -8,16 +8,16 @@ Squarespace has no content API, so custom pages live here and Squarespace Code B
 <script src="https://ericforboco.github.io/site/loader.js"></script>
 ```
 
-`loader.js` loads `assets/ek.css`, draws the site header/menu/footer (settings at the top of the file),
+`loader.js` starts `assets/ek.js`, which loads `assets/ek.css`, draws the site header/menu/footer (settings at the top of assets/ek.js),
 hides any other Squarespace sections on the page, and fills the block with `NAME/content.html`.
 Pushing to `main` updates the live site within a few minutes.
 
 - Pages: home, affordability, openspace, wildfire (policy + tax credit calculator), faq, contact. See README.md for URLs.
 - Design system lives in `assets/ek.css` (prefix `ekwp-` for page parts, `ek-` for site chrome, `ekh-` for home).
   Purple #3121a3, lavender #efedfb, ember #d9572b; Halyard Micro for text, Space Mono for labels (fonts come from Squarespace).
-- Each `content.html` is markup plus an optional inline script; shared behavior is `EKSections('rootId')` in loader.js.
-- `STANDALONE` in loader.js lists pages shown without the site menu (Wildfire, while it's shared on its own before launch).
-- The Contact page's form is a native Squarespace form block; loader.js and ek.css restyle it.
+- Each `content.html` is markup plus an optional inline script; shared behavior is `EKSections("rootId")` in assets/ek.js.
+- `STANDALONE` in assets/ek.js lists pages shown without the site menu (Wildfire, while it's shared on its own before launch).
+- The Contact page's form is a native Squarespace form block; ek.js and ek.css restyle it.
 - Eric writes his own copy in a bold, plain voice. Don't rewrite his wording unless asked; keep edits minimal and not AI-sounding.
 - Calculator math: Colorado 2026 residential assessment (10% off first $700k of value, 6.8% rate), 4.5 mills.
 - Squarespace disables scripts for logged-in editors, so the editor shows "Script Disabled" in place of the content. That's expected.

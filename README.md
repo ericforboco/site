@@ -15,7 +15,7 @@ Edit a file here and the live site updates within a few minutes.
 | FAQs | /faq | `faq/content.html` |
 | Contact | /contact-us | `contact/content.html` (the form itself stays a Squarespace form block) |
 
-The menu, footer, email address and "Paid for by" line are set at the top of `loader.js`.
+The menu, footer, email address and "Paid for by" line are set at the top of `assets/ek.js`.
 
 Squarespace Code Block for a page (change the name for each page):
 
