@@ -20,7 +20,7 @@
   ];
   var CONTACT = { label: "Get in touch", href: "/contact-us" };
   /* Pages shared on their own, before launch: no menu or links to the rest of the site. */
-  var STANDALONE = ["wildfire"];
+  var STANDALONE = [];
   /* Pages that skip the "Get in touch" band above the footer. */
   var NO_BAND = ["contact"];
 

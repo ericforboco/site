@@ -16,7 +16,7 @@ Pushing to `main` updates the live site within a few minutes.
 - Design system lives in `assets/ek.css` (prefix `ekwp-` for page parts, `ek-` for site chrome, `ekh-` for home).
   Purple #3121a3, lavender #efedfb, ember #d9572b; Halyard Micro for text, Space Mono for labels (fonts come from Squarespace).
 - Each `content.html` is markup plus an optional inline script; shared behavior is `EKSections("rootId")` in assets/ek.js.
-- `STANDALONE` in assets/ek.js lists pages shown without the site menu (Wildfire, while it's shared on its own before launch).
+- `STANDALONE` in assets/ek.js lists pages shown without the site menu (empty since launch; add a page name here to show it without the menu).
 - The Contact page's form is a native Squarespace form block; ek.js and ek.css restyle it.
 - Eric writes his own copy in a bold, plain voice. Don't rewrite his wording unless asked; keep edits minimal and not AI-sounding.
 - Calculator math: Colorado 2026 residential assessment (10% off first $700k of value, 6.8% rate), 4.5 mills.
