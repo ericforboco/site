@@ -340,8 +340,9 @@ html.ek-on .ek-formblock{background:#fff;border:2px solid #3121a3;border-radius:
 @media (min-width:768px){html.ek-on .ek-formblock{padding:36px 40px!important}}
 html.ek-on .ek-formblock .form-wrapper{--tweak-form-block-field-fill-color:#efedfb}
 html.ek-on .ek-formblock label,html.ek-on .ek-formblock legend,html.ek-on .ek-formblock .title{font-family:"Space Mono",ui-monospace,monospace!important;font-size:.78rem!important;text-transform:uppercase;letter-spacing:.05em;font-weight:700!important;color:#1d1b26!important}
-html.ek-on .ek-formblock input:not([type=checkbox]):not([type=radio]),html.ek-on .ek-formblock textarea,html.ek-on .ek-formblock select{font-family:halyard-micro,"Helvetica Neue",Arial,sans-serif!important;font-size:1.05rem!important;background:#efedfb!important;border:2px solid #dcd7f2!important;border-radius:12px!important;padding:13px 14px!important;color:#1d1b26!important}
-html.ek-on .ek-formblock input:focus,html.ek-on .ek-formblock textarea:focus{border-color:#3121a3!important;outline:none!important}
+html.ek-on .ek-formblock input:not([type=checkbox]):not([type=radio]),html.ek-on .ek-formblock textarea,html.ek-on .ek-formblock select{font-family:halyard-micro,"Helvetica Neue",Arial,sans-serif!important;font-size:1.05rem!important;color:#1d1b26!important;border:0!important;outline:none!important;position:relative;z-index:1}
+html.ek-on .ek-formblock .form-input-effects-border{background:#efedfb!important;border:2px solid #dcd7f2!important;border-radius:12px!important;opacity:1!important}
+html.ek-on .ek-formblock .field:focus-within .form-input-effects-border,html.ek-on .ek-formblock fieldset:focus-within .form-input-effects-border{border-color:#3121a3!important;background:#fff!important}
 html.ek-on .ek-formblock textarea{min-height:160px}
 html.ek-on .ek-formblock button[type=submit],html.ek-on .ek-formblock input[type=submit]{font-family:"Space Mono",ui-monospace,monospace!important;font-size:.85rem!important;font-weight:700!important;background:#3121a3!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:16px 28px!important;text-transform:none!important;letter-spacing:0!important}
 html.ek-on .ek-formblock button[type=submit]:hover{background:#4a3bc0!important}
