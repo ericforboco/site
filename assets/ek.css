@@ -218,7 +218,7 @@ html.ek-on .ek-hide{display:none!important}
 .ek-menu a[aria-current=page]{color:var(--p)}
 .ek-menu .ek-mlabel{display:block;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);padding:18px 4px 4px}
 .ek-menu .ek-sub a{font-size:1.1rem;font-weight:400;padding:12px 4px 12px 14px}
-.ek-menu .ek-btn-lg{margin-top:24px;width:100%;justify-content:center}
+.ek-menu .ek-btn-lg{margin-top:24px;width:100%;display:flex;justify-content:center;text-align:center}
 html.ek-lock,html.ek-lock body{overflow:hidden}
 
 /* ---- buttons ---- */
