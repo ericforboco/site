@@ -239,6 +239,29 @@
         [].forEach.call(sec.querySelectorAll(".fe-block"), function (b) { if (!b.querySelector("[data-ek-page]")) b.classList.add("ek-hide"); });
       } else if (!sec.classList.contains("ek-formsec")) sec.classList.add("ek-hide");
     });
+    /* search engines read the page after this script runs: drop the hidden copies so each page has one H1 and no duplicate text */
+    [].forEach.call(document.querySelectorAll("#page .ek-hide"), function (el) { el.parentNode.removeChild(el); });
+
+    /* structured data for search engines: who Eric is and what the site is */
+    if (first === "home" && !document.getElementById("ek-ld")) {
+      var ld = document.createElement("script");
+      ld.type = "application/ld+json";
+      ld.id = "ek-ld";
+      ld.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Person", "@id": "https://www.ericforboco.com/#eric", "name": "Eric Kean",
+            "jobTitle": "Candidate for Boulder County Commissioner, District 2",
+            "description": "Born and raised in Boulder County, Eric Kean is running for Boulder County Commissioner, District 2.",
+            "url": "https://www.ericforboco.com/", "email": "mailto:" + EMAIL,
+            "image": BASE + "assets/share.jpg",
+            "homeLocation": { "@type": "Place", "name": "Longmont, Colorado" } },
+          { "@type": "WebSite", "@id": "https://www.ericforboco.com/#site", "url": "https://www.ericforboco.com/",
+            "name": "Eric Kean for Boulder County Commissioner", "publisher": { "@id": "https://www.ericforboco.com/#eric" } }
+        ]
+      });
+      document.head.appendChild(ld);
+    }
 
     /* arriving at /#about from another page: land below the header */
     if (location.hash && location.hash.length > 1) {
