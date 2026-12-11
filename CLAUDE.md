@@ -23,3 +23,5 @@ Pushing to `main` updates the live site within a few minutes.
 - Calculator math: Colorado 2026 residential assessment (10% off first $700k of value, 6.8% rate), 4.5 mills.
 - Squarespace disables scripts for logged-in editors, so the editor shows "Script Disabled" in place of the content. That's expected.
 - Titles, photos, menus, page on/off, site styles and publishing still need the Squarespace editor.
+- SEO (Dec 2026): Squarespace SEO settings use the home title "Eric Kean for Boulder County Commissioner, District 2" and the page title format "%p — Eric Kean for County Commissioner". Site-wide Header Code Injection adds the link-preview image (`assets/share.jpg`, 1200x630) and icons (`assets/favicon-48.png`, `assets/apple-touch-icon.png`). Page descriptions live in each page's Settings > SEO; update them when a page's plan changes. ek.js removes the hidden Squarespace sections after loading (one H1 per page) and adds Person/WebSite structured data on the home page.
+- Draft pages are set to "Hide Page from Search Results" (noindex). Turn that off when Eric approves a page and it goes in the menu.
