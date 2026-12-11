@@ -13,7 +13,7 @@ hides any other Squarespace sections on the page, and fills the block with `NAME
 Pushing to `main` updates the live site within a few minutes.
 
 - Pages: home, affordability, openspace, wildfire (policy + tax credit calculator), faq, contact. See README.md for URLs.
-- Draft policy pages (Dec 2026, password-protected, Not Linked, not in the menu until Eric approves): climate, cemex, data-centers, buildings, transportation, home-rule. They load via `pages.js` from Squarespace page header code injection, not a Code Block.
+- Draft policy pages (Dec 2026, password-protected, Not Linked, not in the menu until Eric approves): climate, cemex, data-centers, buildings, transportation, home-rule. They load via `pages.js` from Squarespace page header code injection, not a Code Block. Each has a matching Claude Doc where Eric comments; keep page and doc text in sync: climate 366cc3ca-80eb-429c-a838-e28ded5bc221, cemex 6cfb33d7-d687-480c-a15b-44b74caea385, data-centers 3f743141-d1c4-46c8-bdd2-9557d2608efb, buildings 1b7aca0c-3998-492d-b176-df5521d926f2, transportation ff9a0770-a1d9-425b-9cea-02ec964d898a, home-rule f572bbf9-a04a-4115-827d-c5aaf1bb6e4e.
 - Design system lives in `assets/ek.css` (prefix `ekwp-` for page parts, `ek-` for site chrome, `ekh-` for home).
   Purple #3121a3, lavender #efedfb, ember #d9572b; Halyard Micro for text, Space Mono for labels (fonts come from Squarespace).
 - Each `content.html` is markup plus an optional inline script; shared behavior is `EKSections("rootId")` in assets/ek.js.
