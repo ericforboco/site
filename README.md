@@ -14,6 +14,19 @@ Edit a file here and the live site updates within a few minutes.
 | Wildfire Mitigation | /wildfire | `wildfire/content.html` |
 | FAQs | /faq | `faq/content.html` |
 | Contact | /contact-us | `contact/content.html` (the form itself stays a Squarespace form block) |
+| Climate (draft, password) | /climate | `climate/content.html` |
+| CEMEX (draft, password) | /cemex | `cemex/content.html` |
+| Data Centers (draft, password) | /data-centers | `data-centers/content.html` |
+| Buildings & Electrification (draft, password) | /buildings-electrification | `buildings/content.html` |
+| Transportation (draft, password) | /transportation | `transportation/content.html` |
+| Home Rule (draft, password) | /home-rule | `home-rule/content.html` |
+
+The six draft pages sit under Not Linked in Squarespace, behind a page password, and load through
+`pages.js` from each page's Settings > Advanced > Page Header Code Injection instead of a Code Block:
+
+```html
+<script defer src="https://ericforboco.github.io/site/pages.js" data-page="climate"></script>
+```
 
 The menu, footer, email address and "Paid for by" line are set at the top of `assets/ek.js`.
 
