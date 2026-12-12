@@ -17,7 +17,7 @@ Edit a file here and the live site updates within a few minutes.
 | Climate (draft, password) | /climate | `climate/content.html` |
 | CEMEX (draft, password) | /cemex | `cemex/content.html` |
 | Data Centers (draft, password) | /data-centers | `data-centers/content.html` |
-| Buildings & Electrification (draft, password) | /buildings-electrification | `buildings/content.html` |
+| Electrification | /buildings-electrification | `buildings/content.html` |
 | Transportation (draft, password) | /transportation | `transportation/content.html` |
 | Home Rule (draft, password) | /home-rule | `home-rule/content.html` |
 
