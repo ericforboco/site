@@ -9,7 +9,7 @@
   var EMAIL = "ericforboco@gmail.com";
   var PAID_FOR = "Paid for by Eric Kean for Boulder County";
   var ISSUES = [
-    { label: "Housing & Affordability", href: "/affordability" },
+    { label: "Housing & Affordability", href: "/affordability", also: ["/starter-homes"] },
     { label: "Climate & the Environment", href: "/climate",
       also: ["/cemex", "/data-centers", "/buildings-electrification", "/transportation"] },
     { label: "Open Space & Access", href: "/openspace" },

@@ -20,8 +20,7 @@ Edit a file here and the live site updates within a few minutes.
 | Electrification | /buildings-electrification | `buildings/content.html` |
 | Transportation (draft, password) | /transportation | `transportation/content.html` |
 | Home Rule (draft, password) | /home-rule | `home-rule/content.html` |
-| Starter Homes (draft, password) | /starter-homes | `starter-homes/content.html` |
-| Housing & Affordability, revised (draft, password) | /affordability-draft | `affordability-draft/content.html` (copy over `affordability/content.html` once approved) |
+| Starter Homes | /starter-homes | `starter-homes/content.html` (loads via `pages.js` header injection) |
 
 The six draft pages sit under Not Linked in Squarespace, behind a page password, and load through
 `pages.js` from each page's Settings > Advanced > Page Header Code Injection instead of a Code Block:
