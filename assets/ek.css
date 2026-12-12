@@ -351,3 +351,9 @@ html.ek-on .ek-formblock .form-submission-text,html.ek-on .ek-formblock .form-su
 @media print{.ek-header,.ek-spacer,.ek-menu,.ek-band,.ekwp-top,.ekwp-nav{display:none!important}}
 
 @media (min-width:1024px){.ekwp-body .ekwp-nav{margin-top:64px}}
+
+/* cards inside a policy page (Climate & the Environment hub) */
+.ekwp-cards{margin:22px 0 8px}
+@media (min-width:1000px){.ekwp-main .ekwp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ekwp-cards .ek-card h3{margin-top:0}
+.ekwp-hero .ekwp-eye a::before{content:"\2190  "}

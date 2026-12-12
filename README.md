@@ -36,3 +36,5 @@ Squarespace Code Block for a page (change the name for each page):
 <div data-ek-page="home"></div>
 <script src="https://ericforboco.github.io/site/loader.js"></script>
 ```
+
+- Climate & the Environment (Dec 12, 2026): /climate is the hub (h1 "Climate & the Environment", in the Issues menu). It holds cards (`[cards] Title|text|href|link text ;; ...` in build.py) for Buildings, Transportation, CEMEX and Data Centers, plus outlinks to Wildfire and Open Space. Subpages show a breadcrumb back to /climate (`eye: Label|/href` as line 2 of the page's markdown). The menu highlights Issues on subpages through `also` in ISSUES (assets/ek.js). Home Rule is parked: not linked, not part of the hub.

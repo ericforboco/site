@@ -10,6 +10,8 @@
   var PAID_FOR = "Paid for by Eric Kean for Boulder County";
   var ISSUES = [
     { label: "Housing & Affordability", href: "/affordability" },
+    { label: "Climate & the Environment", href: "/climate",
+      also: ["/cemex", "/data-centers", "/buildings-electrification", "/transportation"] },
     { label: "Open Space & Access", href: "/openspace" },
     { label: "Wildfire Mitigation", href: "/wildfire" }
   ];
@@ -49,7 +51,7 @@
     if (standalone) return '<header class="ek-header"><div class="ek-header-in">' + brand(false) + "</div></header>";
     var li = MENU.map(function (m, i) {
       if (m.items) {
-        var open = m.items.some(function (x) { return x.href === here; });
+        var open = m.items.some(function (x) { return x.href === here || (x.also || []).indexOf(here) > -1; });
         return '<li><button type="button" aria-expanded="false" aria-controls="ek-drop' + i + '"' + (open ? ' class="is-current"' : "") + ">" + esc(m.label) + '</button><ul class="ek-drop" id="ek-drop' + i + '">' +
           m.items.map(function (x) { return '<li><a href="' + x.href + '"' + cur(x.href) + ">" + esc(x.label) + "</a></li>"; }).join("") + "</ul></li>";
       }
