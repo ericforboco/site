@@ -8,10 +8,15 @@
   /* ---- site settings: edit these to change the menu ---- */
   var EMAIL = "ericforboco@gmail.com";
   var PAID_FOR = "Paid for by Eric Kean for Boulder County";
+  /* subs = subpages: shown in the Issues fly-out, the phone menu and the footer, and they light up Issues when open. */
   var ISSUES = [
-    { label: "Housing & Affordability", href: "/affordability", also: ["/starter-homes"] },
+    { label: "Housing & Affordability", href: "/affordability",
+      subs: [{ label: "Starter Homes", href: "/starter-homes" }] },
     { label: "Climate & the Environment", href: "/climate",
-      also: ["/cemex", "/data-centers", "/buildings-electrification", "/transportation"] },
+      subs: [{ label: "Electrification", href: "/buildings-electrification" },
+             { label: "Transportation", href: "/transportation" },
+             { label: "CEMEX", href: "/cemex" },
+             { label: "Data Centers", href: "/data-centers" }] },
     { label: "Open Space & Access", href: "/openspace" },
     { label: "Wildfire Mitigation", href: "/wildfire" }
   ];
@@ -40,6 +45,8 @@
   }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   var here = location.pathname.replace(/\/+$/, "") || "/";
+  function inSubs(x, path) { return (x.subs || []).some(function (y) { return y.href === path; }); }
+  function subLinks(x) { return x.subs.map(function (y) { return '<li><a href="' + y.href + '"' + cur(y.href) + ">" + esc(y.label) + "</a></li>"; }).join(""); }
   function cur(href) { return href.split("#")[0] === here && href.indexOf("#") < 0 ? ' aria-current="page"' : ""; }
 
   /* ---- header, menu, footer ---- */
@@ -51,9 +58,15 @@
     if (standalone) return '<header class="ek-header"><div class="ek-header-in">' + brand(false) + "</div></header>";
     var li = MENU.map(function (m, i) {
       if (m.items) {
-        var open = m.items.some(function (x) { return x.href === here || (x.also || []).indexOf(here) > -1; });
+        var open = m.items.some(function (x) { return x.href === here || inSubs(x, here); });
         return '<li><button type="button" aria-expanded="false" aria-controls="ek-drop' + i + '"' + (open ? ' class="is-current"' : "") + ">" + esc(m.label) + '</button><ul class="ek-drop" id="ek-drop' + i + '">' +
-          m.items.map(function (x) { return '<li><a href="' + x.href + '"' + cur(x.href) + ">" + esc(x.label) + "</a></li>"; }).join("") + "</ul></li>";
+          m.items.map(function (x, j) {
+            if (!x.subs) return '<li><a href="' + x.href + '"' + cur(x.href) + ">" + esc(x.label) + "</a></li>";
+            var id = "ek-fly" + i + "-" + j;
+            return '<li class="ek-has-fly' + (inSubs(x, here) ? " is-current" : "") + '"><div class="ek-fly-row"><a href="' + x.href + '"' + cur(x.href) + ">" + esc(x.label) + "</a>" +
+              '<button type="button" class="ek-fly-btn" aria-expanded="false" aria-controls="' + id + '" aria-label="' + esc(x.label) + ' pages"></button></div>' +
+              '<ul class="ek-fly" id="' + id + '">' + subLinks(x) + "</ul></li>";
+          }).join("") + "</ul></li>";
       }
       return '<li><a href="' + m.href + '"' + cur(m.href) + ">" + esc(m.label) + "</a></li>";
     }).join("");
@@ -65,7 +78,13 @@
     if (standalone) return "";
     var li = MENU.map(function (m) {
       if (m.items) return '<li><span class="ek-mlabel">' + esc(m.label) + '</span><ul class="ek-sub">' +
-        m.items.map(function (x) { return '<li><a href="' + x.href + '"' + cur(x.href) + ">" + esc(x.label) + "</a></li>"; }).join("") + "</ul></li>";
+        m.items.map(function (x, j) {
+          if (!x.subs) return '<li><a href="' + x.href + '"' + cur(x.href) + ">" + esc(x.label) + "</a></li>";
+          var open = x.href === here || inSubs(x, here), id = "ek-msub" + j;
+          return '<li class="ek-mgroup' + (open ? " is-open" : "") + '"><div class="ek-mrow"><a href="' + x.href + '"' + cur(x.href) + ">" + esc(x.label) + "</a>" +
+            '<button type="button" class="ek-mtoggle" aria-expanded="' + open + '" aria-controls="' + id + '" aria-label="' + esc(x.label) + ' pages"></button></div>' +
+            '<ul class="ek-sub2" id="' + id + '">' + subLinks(x) + "</ul></li>";
+        }).join("") + "</ul></li>";
       return '<li><a href="' + m.href + '"' + cur(m.href) + ">" + esc(m.label) + "</a></li>";
     }).join("");
     return '<div class="ek-menu" id="ek-menu"><ul>' + li + '</ul><a class="ek-btn-lg" href="' + CONTACT.href + '">' + esc(CONTACT.label) + "</a></div>";
@@ -80,7 +99,9 @@
     var mail = '<a href="mailto:' + EMAIL + '">' + EMAIL + "</a>";
     if (standalone) return '<footer class="ek-footer"><div class="ek-foot-grid"><div>' + brand(false) + '<p style="margin:16px 0 0">' + mail + "</p></div></div>" +
       '<div class="ek-foot-legal"><span class="ek-paid">' + PAID_FOR + "</span></div></footer>";
-    var issues = ISSUES.map(function (x) { return '<li><a href="' + x.href + '">' + esc(x.label) + "</a></li>"; }).join("");
+    var issues = ISSUES.map(function (x) {
+      return '<li><a href="' + x.href + '">' + esc(x.label) + "</a>" + (x.subs ? '<ul class="ek-foot-sub">' + x.subs.map(function (y) { return '<li><a href="' + y.href + '">' + esc(y.label) + "</a></li>"; }).join("") + "</ul>" : "") + "</li>";
+    }).join("");
     return '<footer class="ek-footer"><div class="ek-foot-grid">' +
       "<div>" + brand(true) + '<p style="margin:16px 0 0;max-width:340px">Born and raised in Boulder County, running for County Commissioner, District 2.</p><p style="margin:12px 0 0">' + mail + "</p></div>" +
       "<div><h4>Issues</h4><ul>" + issues + "</ul></div>" +
@@ -91,17 +112,36 @@
   function wireChrome(header, menu) {
     window.EK = { top: function () { return header ? header.offsetHeight : 0; } };
     window.addEventListener("scroll", function () { header.classList.toggle("is-scrolled", window.pageYOffset > 4); }, { passive: true });
-    [].forEach.call(header.querySelectorAll(".ek-links button"), function (b) {
+    [].forEach.call(header.querySelectorAll(".ek-links > li > button"), function (b) {
       b.addEventListener("click", function (e) {
         e.stopPropagation();
         var li = b.parentNode, open = !li.classList.contains("is-open");
         li.classList.toggle("is-open", open); b.setAttribute("aria-expanded", open);
       });
       b.parentNode.addEventListener("mouseenter", function () { if (window.matchMedia("(hover:hover)").matches) { b.parentNode.classList.add("is-open"); b.setAttribute("aria-expanded", "true"); } });
-      b.parentNode.addEventListener("mouseleave", function () { if (window.matchMedia("(hover:hover)").matches) { b.parentNode.classList.remove("is-open"); b.setAttribute("aria-expanded", "false"); } });
+      b.parentNode.addEventListener("mouseleave", function () { if (window.matchMedia("(hover:hover)").matches) { b.parentNode.classList.remove("is-open"); b.setAttribute("aria-expanded", "false"); [].forEach.call(b.parentNode.querySelectorAll(".is-flyopen"), function (o) { o.classList.remove("is-flyopen"); }); } });
     });
+    /* Issues fly-outs: hover on a mouse, the arrow button on touch; open to the left, or to the right when there's no room on the left. */
+    var hover = window.matchMedia("(hover:hover)");
+    function setFly(li, open) {
+      if (open) {
+        [].forEach.call(li.parentNode.querySelectorAll(".ek-has-fly.is-flyopen"), function (o) { if (o !== li) setFly(o, false); });
+        li.classList.remove("fly-right");
+        var fly = li.querySelector(".ek-fly");
+        li.classList.add("is-flyopen");
+        if (fly.getBoundingClientRect().left < 8) li.classList.add("fly-right");
+      } else li.classList.remove("is-flyopen");
+      li.querySelector(".ek-fly-btn").setAttribute("aria-expanded", open);
+    }
+    [].forEach.call(header.querySelectorAll(".ek-has-fly"), function (li) {
+      li.querySelector(".ek-fly-btn").addEventListener("click", function (e) { e.stopPropagation(); setFly(li, !li.classList.contains("is-flyopen")); });
+      li.addEventListener("mouseenter", function () { if (hover.matches) setFly(li, true); });
+      li.addEventListener("mouseleave", function () { if (hover.matches) setFly(li, false); });
+    });
+    [].forEach.call(header.querySelectorAll(".ek-drop"), function (d) { d.addEventListener("click", function (e) { if (!e.target.closest("a")) e.stopPropagation(); }); });
     document.addEventListener("click", function () {
-      [].forEach.call(header.querySelectorAll(".ek-links li.is-open"), function (li) { li.classList.remove("is-open"); li.querySelector("button").setAttribute("aria-expanded", "false"); });
+      [].forEach.call(header.querySelectorAll(".ek-has-fly.is-flyopen"), function (li) { setFly(li, false); });
+      [].forEach.call(header.querySelectorAll(".ek-links > li.is-open"), function (li) { li.classList.remove("is-open"); li.querySelector("button").setAttribute("aria-expanded", "false"); });
     });
     var burger = header.querySelector(".ek-burger");
     function setMenu(open) {
@@ -111,6 +151,9 @@
     if (burger && menu) {
       burger.addEventListener("click", function () { setMenu(!menu.classList.contains("is-open")); });
       menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+      [].forEach.call(menu.querySelectorAll(".ek-mtoggle"), function (t) {
+        t.addEventListener("click", function () { var g = t.closest(".ek-mgroup"), open = !g.classList.contains("is-open"); g.classList.toggle("is-open", open); t.setAttribute("aria-expanded", open); });
+      });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
       window.addEventListener("resize", function () { if (window.innerWidth >= 900) setMenu(false); });
     }

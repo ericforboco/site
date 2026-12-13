@@ -38,6 +38,6 @@ Squarespace Code Block for a page (change the name for each page):
 <script src="https://ericforboco.github.io/site/loader.js"></script>
 ```
 
-- Climate & the Environment (Dec 12, 2026): /climate is the hub (h1 "Climate & the Environment", in the Issues menu). It holds cards (`[cards] Title|text|href|link text ;; ...` in build.py) for Buildings, Transportation, CEMEX and Data Centers, plus outlinks to Wildfire and Open Space. Subpages show a breadcrumb back to /climate (`eye: Label|/href` as line 2 of the page's markdown). The menu highlights Issues on subpages through `also` in ISSUES (assets/ek.js). Home Rule is parked: not linked, not part of the hub.
+- Climate & the Environment (Dec 12, 2026): /climate is the hub (h1 "Climate & the Environment", in the Issues menu). It holds cards (`[cards] Title|text|href|link text ;; ...` in build.py) for Buildings, Transportation, CEMEX and Data Centers, plus outlinks to Wildfire and Open Space. Subpages show a breadcrumb back to /climate (`eye: Label|/href` as line 2 of the page's markdown). The menu highlights Issues on subpages through `subs` in ISSUES (assets/ek.js). Home Rule is parked: not linked, not part of the hub.
 
 - Dec 12, 2026: Climate, CEMEX, Data Centers, Electrification (/buildings-electrification, title "Electrification") and Transportation are live, in search, with SEO descriptions set. The Home Rule page is disabled in Squarespace (404).
