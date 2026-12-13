@@ -293,26 +293,64 @@
     /* search engines read the page after this script runs: drop the hidden copies so each page has one H1 and no duplicate text */
     [].forEach.call(document.querySelectorAll("#page .ek-hide"), function (el) { el.parentNode.removeChild(el); });
 
-    /* structured data for search engines: who Eric is and what the site is */
-    if (first === "home" && !document.getElementById("ek-ld")) {
-      var ld = document.createElement("script");
-      ld.type = "application/ld+json";
-      ld.id = "ek-ld";
-      ld.textContent = JSON.stringify({
-        "@context": "https://schema.org",
-        "@graph": [
-          { "@type": "Person", "@id": "https://www.ericforboco.com/#eric", "name": "Eric Kean",
-            "jobTitle": "Candidate for Boulder County Commissioner, District 2",
-            "description": "Born and raised in Boulder County, Eric Kean is running for Boulder County Commissioner, District 2.",
-            "url": "https://www.ericforboco.com/", "email": "mailto:" + EMAIL,
-            "image": BASE + "assets/share.jpg",
-            "homeLocation": { "@type": "Place", "name": "Longmont, Colorado" } },
-          { "@type": "WebSite", "@id": "https://www.ericforboco.com/#site", "url": "https://www.ericforboco.com/",
-            "name": "Eric Kean for Boulder County Commissioner", "publisher": { "@id": "https://www.ericforboco.com/#eric" } }
-        ]
+    /* press: op-eds and articles from assets/press.json, shown wherever a page has
+       <div data-ek-press="tag1 tag2" data-ek-limit="1" data-ek-min="1"></div> (newest first; hidden until there are data-ek-min items) */
+    var pressEls = document.querySelectorAll("[data-ek-press]");
+    var pressReady = (pressEls.length || first === "home")
+      ? get("assets/press.json").then(JSON.parse).catch(function () { return []; })
+      : Promise.resolve([]);
+    pressReady.then(function (press) {
+      press.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+      [].forEach.call(pressEls, function (el) {
+        var want = el.getAttribute("data-ek-press").split(/\s+/);
+        var items = press.filter(function (p) { return p.tags.some(function (t) { return want.indexOf(t) > -1; }); });
+        var limit = +el.getAttribute("data-ek-limit") || items.length;
+        if (items.length < (+el.getAttribute("data-ek-min") || 1)) return;
+        el.innerHTML = '<ul class="ekwp-press-list">' + items.slice(0, limit).map(function (p) {
+          var d = new Date(p.date + "T12:00:00");
+          var when = d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+          return '<li><span class="ekwp-press-meta">' + esc(p.kind) + " · " + esc(p.outlet) + " · " + when + '</span>' +
+            '<a href="' + p.url + '" target="_blank" rel="noopener">' + esc(p.title) + " ↗</a></li>";
+        }).join("") + "</ul>";
+        el.hidden = false;
+        var wrapSec = el.closest("section[hidden]");
+        if (wrapSec) wrapSec.hidden = false;
+        var nav = el.getAttribute("data-ek-nav");
+        var sec = el.closest("section[id]");
+        if (nav && sec) {
+          var navIn = document.querySelector(".ekwp-nav-in");
+          var before = navIn && navIn.querySelector('a[href="#' + el.getAttribute("data-ek-nav-before") + '"]');
+          if (navIn && !navIn.querySelector('a[href="#' + sec.id + '"]')) {
+            var a = document.createElement("a"); a.href = "#" + sec.id; a.textContent = nav;
+            navIn.insertBefore(a, before || null);
+          }
+        }
       });
-      document.head.appendChild(ld);
-    }
+
+      /* structured data for search engines: who Eric is, what the site is, and what he's written */
+      if (first === "home" && !document.getElementById("ek-ld")) {
+        var person = { "@type": "Person", "@id": "https://www.ericforboco.com/#eric", "name": "Eric Kean",
+          "jobTitle": "Candidate for Boulder County Commissioner, District 2",
+          "description": "Born and raised in Boulder County, Eric Kean is running for Boulder County Commissioner, District 2.",
+          "url": "https://www.ericforboco.com/", "email": "mailto:" + EMAIL,
+          "image": BASE + "assets/share.jpg",
+          "homeLocation": { "@type": "Place", "name": "Longmont, Colorado" } };
+        var articles = press.map(function (p) {
+          var byEric = /opinion|letter|op-ed/i.test(p.kind);
+          var a = { "@type": byEric ? "OpinionNewsArticle" : "NewsArticle", "headline": p.title, "url": p.url, "datePublished": p.date,
+            "publisher": { "@type": "NewsMediaOrganization", "name": p.outlet } };
+          a[byEric ? "author" : "about"] = { "@id": "https://www.ericforboco.com/#eric" };
+          return a;
+        });
+        var ld = document.createElement("script");
+        ld.type = "application/ld+json";
+        ld.id = "ek-ld";
+        ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": [person,
+          { "@type": "WebSite", "@id": "https://www.ericforboco.com/#site", "url": "https://www.ericforboco.com/",
+            "name": "Eric Kean for Boulder County Commissioner", "publisher": { "@id": "https://www.ericforboco.com/#eric" } }].concat(articles) });
+        document.head.appendChild(ld);
+      }
+    });
 
     /* arriving at /#about from another page: land below the header */
     if (location.hash && location.hash.length > 1) {

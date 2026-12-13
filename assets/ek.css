@@ -387,3 +387,12 @@ html.ek-on .ek-formblock .form-submission-text,html.ek-on .ek-formblock .form-su
 /* home issues: four cards, 2x2 until wide screens */
 @media (min-width:1000px){#issues .ek-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1200px){#issues .ek-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* press: op-eds and articles (assets/press.json) */
+.ekwp-press-list{list-style:none;margin:0;padding:0}
+.ekwp-press-list li{padding:14px 0;border-top:1px solid var(--line)}
+.ekwp-press-list li:first-child{border-top:0}
+.ekwp-press-meta{display:block;font-family:var(--mono);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--p);margin-bottom:4px}
+.ekwp-press-list a{font-weight:600;color:inherit;text-decoration:underline;text-decoration-color:var(--ember);text-underline-offset:3px}
+.ekwp-press.is-hero{margin-top:22px;background:#fff;border-left:4px solid var(--p);border-radius:0 14px 14px 0;padding:4px 16px}
+.ekwp-press.is-hero .ekwp-press-list li{padding:10px 0}
