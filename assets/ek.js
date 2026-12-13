@@ -118,8 +118,13 @@
         var li = b.parentNode, open = !li.classList.contains("is-open");
         li.classList.toggle("is-open", open); b.setAttribute("aria-expanded", open);
       });
-      b.parentNode.addEventListener("mouseenter", function () { if (window.matchMedia("(hover:hover)").matches) { b.parentNode.classList.add("is-open"); b.setAttribute("aria-expanded", "true"); } });
-      b.parentNode.addEventListener("mouseleave", function () { if (window.matchMedia("(hover:hover)").matches) { b.parentNode.classList.remove("is-open"); b.setAttribute("aria-expanded", "false"); [].forEach.call(b.parentNode.querySelectorAll(".is-flyopen"), function (o) { o.classList.remove("is-flyopen"); }); } });
+      /* A short delay before closing, so the menu stays open while the mouse crosses the gap or cuts a corner. */
+      var li0 = b.parentNode, t0;
+      li0.addEventListener("mouseenter", function () { if (!window.matchMedia("(hover:hover)").matches) return; clearTimeout(t0); li0.classList.add("is-open"); b.setAttribute("aria-expanded", "true"); });
+      li0.addEventListener("mouseleave", function () {
+        if (!window.matchMedia("(hover:hover)").matches) return;
+        t0 = setTimeout(function () { li0.classList.remove("is-open"); b.setAttribute("aria-expanded", "false"); [].forEach.call(li0.querySelectorAll(".is-flyopen"), function (o) { o.classList.remove("is-flyopen"); }); }, 350);
+      });
     });
     /* Issues fly-outs: hover on a mouse, the arrow button on touch; open to the left, or to the right when there's no room on the left. */
     var hover = window.matchMedia("(hover:hover)");
@@ -135,8 +140,9 @@
     }
     [].forEach.call(header.querySelectorAll(".ek-has-fly"), function (li) {
       li.querySelector(".ek-fly-btn").addEventListener("click", function (e) { e.stopPropagation(); setFly(li, !li.classList.contains("is-flyopen")); });
-      li.addEventListener("mouseenter", function () { if (hover.matches) setFly(li, true); });
-      li.addEventListener("mouseleave", function () { if (hover.matches) setFly(li, false); });
+      var t;
+      li.addEventListener("mouseenter", function () { if (!hover.matches) return; clearTimeout(t); setFly(li, true); });
+      li.addEventListener("mouseleave", function () { if (!hover.matches) return; t = setTimeout(function () { setFly(li, false); }, 350); });
     });
     [].forEach.call(header.querySelectorAll(".ek-drop"), function (d) { d.addEventListener("click", function (e) { if (!e.target.closest("a")) e.stopPropagation(); }); });
     document.addEventListener("click", function () {
