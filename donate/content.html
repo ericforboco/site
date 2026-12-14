@@ -1,0 +1,131 @@
+<div id="ekdn" class="ekwp">
+<style>
+#ekdn .dn-card{background:#fff;color:var(--ink);border-radius:24px;padding:24px;margin:28px 0 8px;box-shadow:0 10px 30px rgba(20,10,80,.18)}
+#ekdn .dn-card h2{margin:0 0 4px;font-size:1.3rem;color:var(--ink)}
+#ekdn .dn-card .dn-sub{color:var(--mute);font-size:.95rem;margin:0 0 18px}
+#ekdn .dn-amts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:560px){#ekdn .dn-amts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#ekdn .dn-amt{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:14px;border:2px solid var(--p);background:#fff;color:var(--p)!important;font-weight:700;font-size:1.15rem;text-decoration:none!important;transition:background .15s,color .15s}
+#ekdn .dn-amt:hover{background:var(--p);color:#fff!important}
+#ekdn .dn-amt.is-max{font-size:1rem}
+#ekdn .dn-amt.is-max small{display:block;font-family:var(--mono);font-size:.62rem;font-weight:400;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+#ekdn .dn-amt.is-max span{text-align:center;line-height:1.15}
+#ekdn .dn-amts.is-off .dn-amt{border-color:var(--line);color:#a7a2bd!important;pointer-events:none;cursor:default}
+#ekdn .dn-soon{display:none;margin:16px 0 0;background:var(--lav);border-left:4px solid var(--ember);border-radius:0 14px 14px 0;padding:14px 16px;font-size:.95rem}
+#ekdn .dn-soon a{color:var(--p)}
+#ekdn .dn-amts.is-off + .dn-soon{display:block}
+#ekdn .dn-fine{font-size:.8rem;line-height:1.5;color:var(--mute);margin:16px 0 0}
+#ekdn .ekwp-hero{padding-bottom:56px}
+#ekdn .dn-check{background:var(--lav);border-radius:18px;padding:20px 22px;margin:20px 0}
+#ekdn .dn-check p{margin:0 0 8px}
+#ekdn .dn-check address{font-style:normal;font-weight:700;line-height:1.5;margin:6px 0 10px}
+</style>
+
+<header class="ekwp-hero is-dark">
+  <div class="ekwp-c ekwp-narrow">
+    <span class="ekwp-eye">Donate</span>
+    <h1>Chip in</h1>
+    <p class="ekwp-lead">This campaign runs on neighbors. Every dollar you give goes straight into getting these plans in front of voters, and every gift, big or small, tells me you want a county government that works for the people who live here.</p>
+
+    <div class="dn-card" id="dn-give">
+      <h2>Pick an amount</h2>
+      <p class="dn-sub">Giving takes about a minute through ActBlue, the secure platform Democratic campaigns use for online donations.</p>
+      <div class="dn-amts is-off" data-dn-amts>
+        <a class="dn-amt" data-amt="25" href="#dn-give">$25</a>
+        <a class="dn-amt" data-amt="50" href="#dn-give">$50</a>
+        <a class="dn-amt" data-amt="100" href="#dn-give">$100</a>
+        <a class="dn-amt" data-amt="250" href="#dn-give">$250</a>
+        <a class="dn-amt" data-amt="500" href="#dn-give">$500</a>
+        <a class="dn-amt" data-amt="1000" href="#dn-give">$1,000</a>
+        <a class="dn-amt is-max" data-amt="max" href="#dn-give"><span><span data-dn-limit>$1,425</span><small>The max</small></span></a>
+        <a class="dn-amt" data-amt="" href="#dn-give">Other</a>
+      </div>
+      <p class="dn-soon"><strong>Online giving opens soon.</strong> We're finishing the paperwork with the bank and ActBlue right now. Want a heads-up when it's live? <a href="/contact-us">Send me a note</a> and I'll let you know.</p>
+      <p class="dn-fine">Contributions to Eric Kean for Boulder County are not tax deductible. Colorado law limits gifts to <span data-dn-limit>$1,425</span> per person for the primary election and <span data-dn-limit>$1,425</span> for the general election.</p>
+    </div>
+  </div>
+</header>
+
+<div class="ekwp-body is-plain"><div class="ekwp-c ekwp-narrow">
+
+  <section class="ekwp-sec" id="dn-why">
+    <span class="ekwp-eye">Why give</span>
+    <h2>Why does a county race need money?</h2>
+    <p>Well, the unfortunate truth is that good ideas don't travel on their own. I've put real, detailed plans on this site for housing, wildfire, open space and climate, and none of it matters if voters never hear about it. Getting those plans onto doorsteps and into conversations takes mail, printing, yard signs, events and a lot of volunteers who need something to hand you when they knock on your door.</p>
+    <p>Here's what your money does:</p>
+    <ul>
+      <li><strong>Mail and printed plans</strong> that land on doorsteps across the county</li>
+      <li><strong>Yard signs and door-knocking materials</strong> for the volunteers out talking to neighbors</li>
+      <li><strong>Events and meetups</strong> where you can ask me anything, in person</li>
+      <li><strong>This website and these policy plans</strong>, kept up to date as the campaign goes</li>
+    </ul>
+    <p>Colorado law keeps corporations and unions out of county races, so a campaign like this one is paid for by the people who live here. That's who I'll answer to.</p>
+  </section>
+
+  <section class="ekwp-sec" id="dn-other">
+    <span class="ekwp-eye">Other ways to give</span>
+    <h2>Prefer a check?</h2>
+    <div class="dn-check">
+      <p>Make it out to <strong>Eric Kean for Boulder County</strong> and mail it to:</p>
+      <address>Eric Kean for Boulder County<br>741 Baker St<br>Longmont, CO 80501</address>
+      <p style="margin:0">Please include your name and mailing address. If you're giving $100 or more, add your occupation and employer too. State law requires us to report them.</p>
+    </div>
+    <p>Can't give right now? No problem at all. Talking to your neighbors, hosting a coffee or putting a sign in your yard helps just as much. <a href="/contact-us">Get in touch</a> and I'll find a way for you to help.</p>
+  </section>
+
+  <section class="ekwp-sec" id="dn-faq">
+    <span class="ekwp-eye">FAQs</span>
+    <h2>Questions about giving</h2>
+    <div class="ekwp-faqtools"><button type="button" class="ekwp-btn" data-ek-openall>Open all</button></div>
+    <div class="ekwp-faq">
+      <details id="dn-faq-limit">
+        <summary>How much can I give?</summary>
+        <div class="a"><p>Up to <span data-dn-limit>$1,425</span> for the primary election and another <span data-dn-limit>$1,425</span> for the general election, for a total of <span data-dn-limit2>$2,850</span> per person this cycle. Spouses and partners each have their own limit. The state adjusts these limits for inflation every four years, and the next adjustment is in 2027. If it changes, this page will too.</p></div>
+      </details>
+      <details id="dn-faq-who">
+        <summary>Who can give?</summary>
+        <div class="a"><p>Any U.S. citizen or permanent resident giving their own money. Businesses that aren't corporations, like most LLCs and partnerships, can give too, and LLCs need to tell us who their members are so we can report it.</p><p>To be clear, Colorado law doesn't allow gifts from corporations, labor unions, other candidates' campaigns, issue committees or independent expenditure committees, and federal law doesn't allow gifts from foreign nationals. If you're not sure whether you can give, <a href="/contact-us">ask me</a> before you do.</p></div>
+      </details>
+      <details id="dn-faq-info">
+        <summary>Why do you ask for my job and employer?</summary>
+        <div class="a"><p>Because Colorado requires it. Every campaign has to report the name and address of anyone who gives $20 or more, and the occupation and employer of anyone who gives $100 or more. It keeps elections transparent, and it applies to every candidate on the ballot.</p></div>
+      </details>
+      <details id="dn-faq-public">
+        <summary>Will my donation be public?</summary>
+        <div class="a"><p>Yes, if it's $20 or more. Campaign reports go to the Colorado Secretary of State, and anyone can look them up in the state's TRACER system.</p></div>
+      </details>
+      <details id="dn-faq-tax">
+        <summary>Is my donation tax deductible?</summary>
+        <div class="a"><p>No. Gifts to political campaigns aren't tax deductible.</p></div>
+      </details>
+      <details id="dn-faq-where">
+        <summary>Where does the money go?</summary>
+        <div class="a"><p>Into the campaign's own bank account, held by the committee Eric Kean for Boulder County and kept completely separate from my personal and business accounts. Every dollar in and every dollar out is reported to the Secretary of State.</p></div>
+      </details>
+    </div>
+  </section>
+
+</div></div>
+
+<script>
+(function () {
+  var root = document.getElementById("ekdn");
+  var cfg = window.EK_DONATE || {};
+  var lim = +cfg.limit || 1425;
+  function money(n) { return "$" + n.toLocaleString("en-US"); }
+  [].forEach.call(root.querySelectorAll("[data-dn-limit]"), function (el) { el.textContent = money(lim); });
+  [].forEach.call(root.querySelectorAll("[data-dn-limit2]"), function (el) { el.textContent = money(lim * 2); });
+  var url = (cfg.url || "").trim();
+  if (url) {
+    var box = root.querySelector("[data-dn-amts]");
+    box.classList.remove("is-off");
+    [].forEach.call(box.querySelectorAll("[data-amt]"), function (a) {
+      var v = a.getAttribute("data-amt"); if (v === "max") v = String(lim);
+      var q = ["refcode=website"]; if (v) q.unshift("amount=" + v);
+      a.href = url + (url.indexOf("?") > -1 ? "&" : "?") + q.join("&");
+    });
+  }
+  window.EKSections && window.EKSections("ekdn");
+})();
+</script>
+</div>
