@@ -54,6 +54,15 @@
   var here = location.pathname.replace(/\/+$/, "") || "/";
   function inSubs(x, path) { return (x.subs || []).some(function (y) { return y.href === path; }); }
   function subLinks(x) { return x.subs.map(function (y) { return '<li><a href="' + y.href + '"' + cur(y.href) + ">" + esc(y.label) + "</a></li>"; }).join(""); }
+  /* Donate buttons (header, phone menu, footer): /donate until DONATE_URL is set, then straight to ActBlue, tagged by where it was clicked. */
+  function donateHref(src) {
+    if (!DONATE_URL) return "/donate";
+    return DONATE_URL + (DONATE_URL.indexOf("?") > -1 ? "&" : "?") + "refcode=" + src;
+  }
+  function donateLink(cls, src) {
+    var h = donateHref(src);
+    return '<a class="' + cls + '" href="' + h + '"' + (h === here ? ' aria-current="page"' : "") + ">Donate</a>";
+  }
   function cur(href) { return href.split("#")[0] === here && href.indexOf("#") < 0 ? ' aria-current="page"' : ""; }
 
   /* ---- header, menu, footer ---- */
@@ -78,8 +87,8 @@
       return '<li><a href="' + m.href + '"' + cur(m.href) + ">" + esc(m.label) + "</a></li>";
     }).join("");
     return '<header class="ek-header"><div class="ek-header-in">' + brand(true) +
-      '<nav aria-label="Main"><ul class="ek-links">' + li + '<li><a class="ek-cta" href="' + CONTACT.href + '"' + cur(CONTACT.href) + ">" + esc(CONTACT.label) + "</a></li></ul></nav>" +
-      '<button class="ek-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="ek-menu"><span></span></button></div></header>';
+      '<nav aria-label="Main"><ul class="ek-links">' + li + '<li><a class="ek-cta" href="' + CONTACT.href + '"' + cur(CONTACT.href) + ">" + esc(CONTACT.label) + "</a></li><li>" + donateLink("ek-cta is-donate", "website-header") + "</li></ul></nav>" +
+      '<div class="ek-head-m">' + donateLink("ek-donate-m", "website-header") + '<button class="ek-burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="ek-menu"><span></span></button></div></div></header>';
   }
   function menuHTML() {
     if (standalone) return "";
@@ -94,7 +103,7 @@
         }).join("") + "</ul></li>";
       return '<li><a href="' + m.href + '"' + cur(m.href) + ">" + esc(m.label) + "</a></li>";
     }).join("");
-    return '<div class="ek-menu" id="ek-menu"><ul>' + li + '</ul><a class="ek-btn-lg" href="' + CONTACT.href + '">' + esc(CONTACT.label) + "</a></div>";
+    return '<div class="ek-menu" id="ek-menu"><ul>' + li + '</ul>' + donateLink("ek-btn-lg is-donate", "website-menu") + '<a class="ek-btn-lg is-ghost" href="' + CONTACT.href + '">' + esc(CONTACT.label) + "</a></div>";
   }
   function bandHTML() {
     if (standalone || NO_BAND.indexOf(first) > -1) return "";
@@ -110,9 +119,9 @@
       return '<li><a href="' + x.href + '">' + esc(x.label) + "</a>" + (x.subs ? '<ul class="ek-foot-sub">' + x.subs.map(function (y) { return '<li><a href="' + y.href + '">' + esc(y.label) + "</a></li>"; }).join("") + "</ul>" : "") + "</li>";
     }).join("");
     return '<footer class="ek-footer"><div class="ek-foot-grid">' +
-      "<div>" + brand(true) + '<p style="margin:16px 0 0;max-width:340px">Born and raised in Boulder County, running for County Commissioner, District 2.</p><p style="margin:12px 0 0">' + mail + "</p></div>" +
+      "<div>" + brand(true) + '<p style="margin:16px 0 0;max-width:340px">Born and raised in Boulder County, running for County Commissioner, District 2.</p><p style="margin:12px 0 0">' + mail + '</p><p style="margin:20px 0 0">' + donateLink("ek-btn-lg is-donate", "website-footer") + "</p></div>" +
       "<div><h4>Issues</h4><ul>" + issues + "</ul></div>" +
-      '<div><h4>Campaign</h4><ul><li><a href="/#about">About Eric</a></li><li><a href="/faq">FAQs</a></li><li><a href="' + CONTACT.href + '">' + esc(CONTACT.label) + "</a></li></ul></div></div>" +
+      '<div><h4>Campaign</h4><ul><li><a href="/#about">About Eric</a></li><li><a href="/faq">FAQs</a></li><li><a href="' + CONTACT.href + '">' + esc(CONTACT.label) + '</a></li><li><a href="' + donateHref("website-footer") + '">Donate</a></li></ul></div></div>' +
       '<div class="ek-foot-legal"><span class="ek-paid">' + PAID_FOR + "</span><span>\u00a9 " + new Date().getFullYear() + " Eric Kean for Boulder County</span></div></footer>";
   }
 
