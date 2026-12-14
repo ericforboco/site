@@ -134,13 +134,13 @@
     [].forEach.call(header.querySelectorAll(".ek-links > li > button"), function (b) {
       b.addEventListener("click", function (e) {
         e.stopPropagation();
-        var li = b.parentNode, open = !li.classList.contains("is-open");
+        var li = b.parentNode, open = !li.classList.contains("is-open") || Date.now() - (+li.dataset.hoverAt || 0) < 600; /* a click right after hover-open keeps it open */
         [].forEach.call(header.querySelectorAll(".ek-links > li.is-open"), function (o) { if (o !== li) { o.classList.remove("is-open"); o.querySelector("button").setAttribute("aria-expanded", "false"); } });
         li.classList.toggle("is-open", open); b.setAttribute("aria-expanded", open);
       });
       /* A short delay before closing, so the menu stays open while the mouse crosses the gap or cuts a corner. */
       var li0 = b.parentNode, t0;
-      li0.addEventListener("mouseenter", function () { if (!window.matchMedia("(hover:hover)").matches) return; clearTimeout(t0); li0.classList.add("is-open"); b.setAttribute("aria-expanded", "true"); });
+      li0.addEventListener("mouseenter", function () { if (!window.matchMedia("(hover:hover)").matches) return; clearTimeout(t0); if (!li0.classList.contains("is-open")) li0.dataset.hoverAt = Date.now(); li0.classList.add("is-open"); b.setAttribute("aria-expanded", "true"); });
       li0.addEventListener("mouseleave", function () {
         if (!window.matchMedia("(hover:hover)").matches) return;
         t0 = setTimeout(function () { li0.classList.remove("is-open"); b.setAttribute("aria-expanded", "false"); [].forEach.call(li0.querySelectorAll(".is-flyopen"), function (o) { o.classList.remove("is-flyopen"); }); }, 350);
