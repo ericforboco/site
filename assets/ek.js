@@ -7,7 +7,7 @@
   var BASE = "https://ericforboco.github.io/site/";
 
   /* ---- site settings: edit these to change the menu ---- */
-  var EMAIL = "ericforboco@gmail.com";
+  var EMAIL = "eric.kean1@gmail.com";
   var PAID_FOR = "Paid for by Eric Kean for Boulder County";
   /* Donations: paste the ActBlue form link here once ActBlue approves the account (e.g. "https://secure.actblue.com/donate/ericforboco").
      Empty = the /donate page shows "opening soon" in place of live buttons. LIMIT = the per-person, per-election limit (adjusts in 2027). */
