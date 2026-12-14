@@ -2,7 +2,8 @@
    Squarespace Code Block:  <div data-ek-page="wildfire"></div>
                             <script src="https://ericforboco.github.io/site/loader.js"></script>
    Loads the shared styles, draws the site header and footer, and fills the block with NAME/content.html. */
-(function () {
+(function boot(tries) {
+  tries = tries || 0;
   var BASE = "https://ericforboco.github.io/site/";
 
   /* ---- site settings: edit these to change the menu ---- */
@@ -37,7 +38,8 @@
   var NO_BAND = ["contact"];
 
   var mounts = document.querySelectorAll("[data-ek-page]:not([data-ek-loaded])");
-  if (!mounts.length) return;
+  /* Newer Squarespace pages briefly take the page apart while they load; if the mount isn't there yet, look again for up to 10 seconds. */
+  if (!mounts.length) { if (tries < 50 && !document.querySelector(".ek-header")) setTimeout(function () { boot(tries + 1); }, 200); return; }
   var first = mounts[0].getAttribute("data-ek-page");
   var standalone = STANDALONE.indexOf(first) > -1;
   var stamp = "?v=" + Date.now();
@@ -367,4 +369,4 @@
       el.innerHTML = '<p style="padding:2rem;text-align:center">This section didn\u2019t load. Please refresh the page.</p>';
     });
   });
-})();
+})(0);
