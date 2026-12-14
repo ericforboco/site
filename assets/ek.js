@@ -28,7 +28,7 @@
   ];
   var MENU = [
     { label: "Issues", items: ISSUES },
-    { label: "About Eric", items: [{ label: "About Eric", href: "/#about" }, { label: "About District 2", href: "/district-2" }] },
+    { label: "About Eric", href: "/#about", items: [{ label: "About Eric", href: "/#about" }, { label: "About District 2", href: "/district-2" }] },
     { label: "FAQs", href: "/faq" }
   ];
   var CONTACT = { label: "Get in touch", href: "/contact-us" };
@@ -75,7 +75,10 @@
     var li = MENU.map(function (m, i) {
       if (m.items) {
         var open = m.items.some(function (x) { return x.href === here || inSubs(x, here); });
-        return '<li><button type="button" aria-expanded="false" aria-controls="ek-drop' + i + '"' + (open ? ' class="is-current"' : "") + ">" + esc(m.label) + '</button><ul class="ek-drop" id="ek-drop' + i + '">' +
+        /* A menu with its own page (href) gets a link plus a small arrow button; the arrow (or hovering) opens the dropdown. */
+        var top = m.href ? '<li class="ek-split"><a class="ek-split-a' + (open ? " is-current" : "") + '" href="' + m.href + '">' + esc(m.label) + '</a><button type="button" class="ek-split-btn" aria-expanded="false" aria-controls="ek-drop' + i + '" aria-label="' + esc(m.label) + ' pages"></button>'
+          : '<li><button type="button" aria-expanded="false" aria-controls="ek-drop' + i + '"' + (open ? ' class="is-current"' : "") + ">" + esc(m.label) + "</button>";
+        return top + '<ul class="ek-drop" id="ek-drop' + i + '">' +
           m.items.map(function (x, j) {
             if (!x.subs) return '<li><a href="' + x.href + '"' + cur(x.href) + ">" + esc(x.label) + "</a></li>";
             var id = "ek-fly" + i + "-" + j;

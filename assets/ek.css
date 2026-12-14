@@ -406,3 +406,10 @@ html.ek-on .ek-formblock .form-submission-text,html.ek-on .ek-formblock .form-su
 .ekwp-press-list a{font-weight:600;color:inherit;text-decoration:underline;text-decoration-color:var(--ember);text-underline-offset:3px}
 .ekwp-press.is-hero{margin-top:22px;background:#fff;border-left:4px solid var(--p);border-radius:0 14px 14px 0;padding:4px 16px}
 .ekwp-press.is-hero .ekwp-press-list li{padding:10px 0}
+
+/* Menu item that is a page and a dropdown (About Eric) */
+.ek-links li.ek-split{display:flex;align-items:center}
+.ek-links .ek-split-a{padding-right:2px}
+.ek-links .ek-split-a.is-current{color:var(--p)}
+.ek-links .ek-split-btn{padding:10px 10px 10px 6px}
+.ek-links li.ek-split .ek-drop{top:calc(100% + 6px)}
