@@ -164,6 +164,7 @@ html.ek-on .ek-host .fe-block{grid-area:auto!important;position:relative!importa
 html.ek-on .ek-host .fe-block>*{padding:0!important}
 html.ek-on .ek-host .sqs-block{padding:0!important;min-height:0!important}
 html.ek-on .ek-host .sqs-block-content{min-height:0!important}
+html.ek-on .ek-host>[data-ek-page]{width:100%}
 html.ek-on #page{padding-top:0!important}
 html.ek-on body{background:#fff}
 html.ek-on .ek-hide{display:none!important}
