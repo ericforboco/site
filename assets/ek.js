@@ -28,7 +28,7 @@
   ];
   var MENU = [
     { label: "Issues", items: ISSUES },
-    { label: "About Eric", href: "/#about" },
+    { label: "About Eric", items: [{ label: "About Eric", href: "/#about" }, { label: "About District 2", href: "/district-2" }] },
     { label: "FAQs", href: "/faq" }
   ];
   var CONTACT = { label: "Get in touch", href: "/contact-us" };
@@ -121,7 +121,7 @@
     return '<footer class="ek-footer"><div class="ek-foot-grid">' +
       "<div>" + brand(true) + '<p style="margin:16px 0 0;max-width:340px">Born and raised in Boulder County, running for County Commissioner, District 2.</p><p style="margin:12px 0 0">' + mail + '</p><p style="margin:20px 0 0">' + donateLink("ek-btn-lg is-donate", "website-footer") + "</p></div>" +
       "<div><h4>Issues</h4><ul>" + issues + "</ul></div>" +
-      '<div><h4>Campaign</h4><ul><li><a href="/#about">About Eric</a></li><li><a href="/faq">FAQs</a></li><li><a href="' + CONTACT.href + '">' + esc(CONTACT.label) + '</a></li><li><a href="' + donateHref("website-footer") + '">Donate</a></li></ul></div></div>' +
+      '<div><h4>Campaign</h4><ul><li><a href="/#about">About Eric</a></li><li><a href="/district-2">About District 2</a></li><li><a href="/faq">FAQs</a></li><li><a href="' + CONTACT.href + '">' + esc(CONTACT.label) + '</a></li><li><a href="' + donateHref("website-footer") + '">Donate</a></li></ul></div></div>' +
       '<div class="ek-foot-legal"><span class="ek-paid">' + PAID_FOR + "</span><span>\u00a9 " + new Date().getFullYear() + " Eric Kean for Boulder County</span></div></footer>";
   }
 
@@ -132,6 +132,7 @@
       b.addEventListener("click", function (e) {
         e.stopPropagation();
         var li = b.parentNode, open = !li.classList.contains("is-open");
+        [].forEach.call(header.querySelectorAll(".ek-links > li.is-open"), function (o) { if (o !== li) { o.classList.remove("is-open"); o.querySelector("button").setAttribute("aria-expanded", "false"); } });
         li.classList.toggle("is-open", open); b.setAttribute("aria-expanded", open);
       });
       /* A short delay before closing, so the menu stays open while the mouse crosses the gap or cuts a corner. */
