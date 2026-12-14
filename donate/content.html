@@ -1,5 +1,18 @@
 <div id="ekdn" class="ekwp">
 <style>
+#ekdn .dn-split{display:grid;gap:8px}
+#ekdn .dn-left .dn-card{margin-bottom:0}
+#ekdn .dn-why{background:#fff;color:var(--ink);border-radius:24px;padding:26px 24px 10px;margin:20px 0 8px;box-shadow:0 10px 30px rgba(20,10,80,.18)}
+#ekdn .dn-why .ekwp-eye{color:var(--p)}
+#ekdn .dn-why h2{color:var(--ink);font-size:1.5rem;line-height:1.2;margin:0 0 12px}
+#ekdn .dn-why h3{color:var(--ink)}
+#ekdn .dn-why p,#ekdn .dn-why li{color:var(--ink);font-size:1rem;line-height:1.6}
+#ekdn .dn-why a{color:var(--p)!important}
+@media (min-width:960px){
+  #ekdn .dn-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+  #ekdn .dn-left{position:sticky;top:calc(var(--top,72px) + 24px)}
+  #ekdn .dn-why{margin-top:0;padding:32px 34px 14px}
+}
 #ekdn .dn-card{background:#fff;color:var(--ink);border-radius:24px;padding:24px;margin:28px 0 8px;box-shadow:0 10px 30px rgba(20,10,80,.18)}
 #ekdn .dn-card h2{margin:0 0 4px;font-size:1.3rem;color:var(--ink)}
 #ekdn .dn-card .dn-sub{color:var(--mute);font-size:.95rem;margin:0 0 18px}
@@ -22,7 +35,8 @@
 </style>
 
 <header class="ekwp-hero is-dark">
-  <div class="ekwp-c ekwp-narrow">
+  <div class="ekwp-c dn-split">
+   <div class="dn-left">
     <span class="ekwp-eye">Donate</span>
     <h1>Chip in</h1>
     <p class="ekwp-lead">This campaign runs on neighbors. Every dollar you give goes straight into getting these plans in front of voters, and every gift, big or small, tells me you want a county government that works for the people who live here.</p>
@@ -43,26 +57,27 @@
       <p class="dn-soon"><strong>Online giving opens soon.</strong> We're finishing the paperwork with the bank and ActBlue right now. Want a heads-up when it's live? <a href="/contact-us">Send me a note</a> and I'll let you know.</p>
       <p class="dn-fine">Contributions to Eric Kean for Boulder County are not tax deductible. Colorado law limits gifts to <span data-dn-limit>$1,425</span> per person for the primary election and <span data-dn-limit>$1,425</span> for the general election.</p>
     </div>
+   </div>
+    <section class="dn-why" id="dn-why">
+      <span class="ekwp-eye">Why give</span>
+      <h2>Why does a county race need money?</h2>
+      <p>I am running because I care deeply about the issues and keeping our county an amazing place to work, live, and play. Campaigns cost money though. Like so many of us, I work for a living and don't have the resources to self-fund a county-wide campaign, so I need your help. I am really fortunate to have a flexible enough schedule to commit not just to the campaign, but more importantly to the work that comes after. I am in my mid 30s, own my business, and want to make a huge difference, but anything worth doing takes a village, and I need your help!</p>
+      <p>Here's what your money does:</p>
+      <ul>
+        <li><strong>Mail and printed plans</strong> that land on doorsteps across the county</li>
+        <li><strong>Yard signs and door-knocking materials</strong> for the volunteers out talking to neighbors</li>
+        <li><strong>Events and meetups</strong> where you can ask me anything, in person</li>
+        <li><strong>This website and these policy plans</strong>, kept up to date as the campaign goes</li>
+      </ul>
+      <p>Colorado law keeps corporations and unions out of county races, so a campaign like this one is paid for by the people who live here. That's who I'll answer to.</p>
+      <h3>Isn't the election in 2028? Why raise money this early?</h3>
+      <p>Well, put simply, I want us ahead of the game. I want this to be a campaign of ideas that drives real change across the entire county, and that starts with getting these plans in front of people early. Donations that come in now help us shape the debate for this race and for the entire primary season. And 2028 is going to be a crazy year. From the presidency on down there will be races everywhere asking for your attention, so the time to put housing, wildfire, open space and climate at the front of the conversation is right now, before the noise starts.</p>
+    </section>
+
   </div>
 </header>
 
 <div class="ekwp-body is-plain"><div class="ekwp-c ekwp-narrow">
-
-  <section class="ekwp-sec" id="dn-why">
-    <span class="ekwp-eye">Why give</span>
-    <h2>Why does a county race need money?</h2>
-    <p>I am running because I care deeply about the issues and keeping our county an amazing place to work, live, and play. Campaigns cost money though. Like so many of us, I work for a living and don't have the resources to self-fund a county-wide campaign, so I need your help. I am really fortunate to have a flexible enough schedule to commit not just to the campaign, but more importantly to the work that comes after. I am in my mid 30s, own my business, and want to make a huge difference, but anything worth doing takes a village, and I need your help!</p>
-    <p>Here's what your money does:</p>
-    <ul>
-      <li><strong>Mail and printed plans</strong> that land on doorsteps across the county</li>
-      <li><strong>Yard signs and door-knocking materials</strong> for the volunteers out talking to neighbors</li>
-      <li><strong>Events and meetups</strong> where you can ask me anything, in person</li>
-      <li><strong>This website and these policy plans</strong>, kept up to date as the campaign goes</li>
-    </ul>
-    <p>Colorado law keeps corporations and unions out of county races, so a campaign like this one is paid for by the people who live here. That's who I'll answer to.</p>
-    <h3>Isn't the election in 2028? Why raise money this early?</h3>
-    <p>Well, put simply, I want us ahead of the game. I want this to be a campaign of ideas that drives real change across the entire county, and that starts with getting these plans in front of people early. Donations that come in now help us shape the debate for this race and for the entire primary season. And 2028 is going to be a crazy year. From the presidency on down there will be races everywhere asking for your attention, so the time to put housing, wildfire, open space and climate at the front of the conversation is right now, before the noise starts.</p>
-  </section>
 
   <section class="ekwp-sec" id="dn-other">
     <span class="ekwp-eye">Other ways to give</span>
