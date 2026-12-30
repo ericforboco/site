@@ -370,6 +370,39 @@
             "name": "Eric Kean for Boulder County Commissioner", "publisher": { "@id": "https://www.ericforboco.com/#eric" } }].concat(articles) });
         document.head.appendChild(ld);
       }
+      /* every other page: what the page is, where it sits on the site, and its FAQs */
+      if (first !== "home" && !document.getElementById("ek-ld")) try {
+        var SITE = "https://www.ericforboco.com";
+        var path = location.pathname.replace(/\/+$/, "") || "/";
+        var pageUrl = SITE + path;
+        var h1 = document.querySelector(".ekwp h1");
+        var pageName = (h1 ? h1.textContent : document.title.split(" \u2014 ")[0]).replace(/\s+/g, " ").trim();
+        var md = document.querySelector('meta[name="description"]');
+        var crumbs = [{ name: "Home", url: SITE + "/" }];
+        ISSUES.forEach(function (x) { if (inSubs(x, path)) crumbs.push({ name: x.label, url: SITE + x.href }); });
+        crumbs.push({ name: pageName, url: pageUrl });
+        var graph = [
+          { "@type": "WebPage", "@id": pageUrl + "#page", "url": pageUrl, "name": document.title, "inLanguage": "en-US",
+            "description": md ? md.content : undefined,
+            "isPartOf": { "@type": "WebSite", "@id": SITE + "/#site", "url": SITE + "/", "name": "Eric Kean for Boulder County Commissioner" },
+            "about": { "@type": "Person", "@id": SITE + "/#eric", "name": "Eric Kean",
+              "jobTitle": "Candidate for Boulder County Commissioner, District 2", "url": SITE + "/" },
+            "author": { "@id": SITE + "/#eric" },
+            "breadcrumb": { "@id": pageUrl + "#crumbs" } },
+          { "@type": "BreadcrumbList", "@id": pageUrl + "#crumbs", "itemListElement": crumbs.map(function (c, i) {
+            return { "@type": "ListItem", "position": i + 1, "name": c.name, "item": c.url }; }) }];
+        var qa = [].map.call(document.querySelectorAll(".ekwp-faq details"), function (d) {
+          var q = d.querySelector("summary"), a = d.querySelector(".a") || d;
+          var text = (a.textContent || "").replace(/\[\d+\]/g, "").replace(/\s+/g, " ").trim();
+          return q && text ? { "@type": "Question", "name": q.textContent.trim(), "acceptedAnswer": { "@type": "Answer", "text": text } } : null;
+        }).filter(Boolean);
+        if (qa.length) graph.push({ "@type": "FAQPage", "@id": pageUrl + "#faq", "url": pageUrl, "isPartOf": { "@id": pageUrl + "#page" }, "mainEntity": qa });
+        var ld2 = document.createElement("script");
+        ld2.type = "application/ld+json";
+        ld2.id = "ek-ld";
+        ld2.textContent = JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+        document.head.appendChild(ld2);
+      } catch (e) { /* structured data is optional */ }
     });
 
     /* arriving at /#about from another page: land below the header */
