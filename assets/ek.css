@@ -106,6 +106,25 @@
 .ekwp-src ol{font-size:.88rem;line-height:1.5;padding-left:1.4em;margin:0 0 20px}
 .ekwp-src li{margin-bottom:.45em;word-break:break-word}
 
+/* expandable sections inside a page */
+.ekwp-more{border:2px solid var(--lav2);border-radius:18px;margin:14px 0;background:#fff}
+.ekwp-more+.ekwp-more{margin-top:10px}
+.ekwp-more>summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:16px 20px;font-weight:700;font-size:1.12rem;line-height:1.3;color:var(--ink)}
+.ekwp-more>summary::-webkit-details-marker{display:none}
+.ekwp-more>summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;background:var(--lav);color:var(--p);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:1.2rem;line-height:1}
+.ekwp-more[open]>summary::after{content:"\2212";background:var(--p);color:#fff}
+.ekwp-more>summary:hover{color:var(--p)}
+.ekwp-more[open]{border-color:var(--line)}
+.ekwp-more-in{padding:0 20px 6px}
+.ekwp-more-in .ekwp-fig,.ekwp-more-in .ekwp-tablewrap{margin-left:0;margin-right:0}
+
+/* numbered source links */
+.ekwp-cite{font-size:.72em;vertical-align:.35em;line-height:0;text-decoration:none;font-family:var(--mono);white-space:nowrap}
+.ekwp-cite:hover{text-decoration:underline}
+.ekwp-src li{scroll-margin-top:calc(var(--top) + 90px);transition:background .3s;border-radius:6px}
+.ekwp-src li.is-hit{background:var(--lav2)}
+.ekwp-more,.ekwp-faq details{scroll-margin-top:calc(var(--top) + 90px)}
+
 /* back to top */
 .ekwp-top{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border-radius:50%;background:var(--p);color:#fff !important;display:flex;align-items:center;justify-content:center;text-decoration:none;font-family:var(--mono);font-size:1.1rem;box-shadow:0 4px 14px rgba(49,33,163,.35);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
 .ekwp-top.is-on{opacity:1;pointer-events:auto;transform:none}
