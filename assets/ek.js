@@ -276,13 +276,6 @@
     style.textContent = res[0];
     document.head.appendChild(style);
     document.documentElement.classList.add("ek-on");
-    /* TEMPORARY (Dec 30, 2026): inside the Squarespace editor, leave the Squarespace header visible so its
-       "Edit Site Header" control can be used to rename the site. Remove after the rename. */
-    try { if (window.top !== window && window.top.location.pathname.indexOf("/config") === 0) {
-      var sh = document.createElement("style"); sh.id = "ek-sqedit";
-      sh.textContent = "html.ek-on #header,html.ek-on header.header{display:block!important;position:relative!important;z-index:5}";
-      document.head.appendChild(sh);
-    } } catch (e) {}
 
     var wrap = document.getElementById("siteWrapper") || document.body;
     var tmp = document.createElement("div");
